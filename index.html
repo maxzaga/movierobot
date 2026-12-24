@@ -182,6 +182,16 @@ p.cap{font-size:15px;line-height:1.4;text-align:center;margin:0 28px 14px;color:
 .swb .sk{width:44px;height:44px;color:#9B96AB}
 .swb .lk{border-color:#3be0a8;color:#3be0a8}.swb .ds{border-color:#ff5468;color:#ff5468}.swb .wlb{border-color:#edca30;color:#edca30}
 .swn{text-align:center;font-size:11px;color:var(--label);margin-top:8px}
+
+.map .row2{margin:14px 16px 0}.map h3{font-size:13px;color:var(--label);font-weight:600;margin:0 0 8px;letter-spacing:.3px;text-transform:uppercase}
+.bar{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:14px}.bar .nm{width:120px;flex:0 0 120px}.bar .tr{flex:1;height:9px;background:rgba(255,255,255,.1);border-radius:6px;overflow:hidden}.bar .tr i{display:block;height:100%;background:linear-gradient(90deg,#fc2121,#ff7a59);border-radius:6px}
+.bar.neg .tr i{background:#5b5f78}
+.cta{display:block;margin:20px 16px;padding:15px;border-radius:30px;background:var(--red);color:#fff;font-weight:700;font-size:15px;text-align:center;width:calc(100% - 32px)}
+.cta.sec{background:transparent;border:1px solid var(--line);margin-top:8px}
+.tmk{width:calc(100% - 32px);margin:10px 16px 0;padding:13px;border-radius:12px;border:1px solid var(--line);background:#151827;color:#fff;font-size:14px}
+.stp2{margin:10px 16px;font-size:13px;line-height:1.45;color:#c4c5d2}.stp2 b{color:#fff}
+.attr{margin:14px 16px 0;font-size:10.5px;color:var(--label);line-height:1.4}
+.poster.im .pt,.poster.im .py{display:none}
 </style>
 
 <script>
@@ -189,7 +199,7 @@ const LOGO="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYoAAAEsCAYAAADdO/TjAA
 </script>
 <script>
 const GENRES=[["Azione",1.05],["Avventura",1.1],["Animazione",1.05],["Commedia",1],["Crime",1.1],["Comico",1.07],["Documentario",.95],["Drammatico",1.1],["Familiare",.8],["Fantasy",.9],["Fantascienza",.9],["Storico",.6],["Horror",.8],["Musical",.8],["Giallo",1],["Romantico",.8],["Thriller",1],["Film TV",1],["Guerra",1],["Western",.6]];
-const COUNTRIES=[["IT","Italia"],["US","U.S.A."],["UK","U.K."],["FR","Francia"],["ES","Spagna"],["PT","Portogallo"],["BE","Belgio"],["DE","Germania"],["NL","Olanda"]];
+const COUNTRIES=[["IT","Italia"],["US","U.S.A."],["UK","U.K."],["FR","Francia"],["ES","Spagna"],["PT","Portogallo"],["BE","Belgio"],["DE","Germania"],["NL","Olanda"],["KR","Corea del Sud"],["JP","Giappone"]];
 const ACTORS=["Robert De Niro","Clint Eastwood","Marcello Mastroianni","Harvey Keitel","Tom Hanks","Claudia Cardinale","Meryl Streep","Matt Damon","Al Pacino","Jodie Foster","Toni Servillo","Marlon Brando","Leonardo DiCaprio","Christian Bale","Keanu Reeves","Audrey Tautou","Jack Nicholson"];
 // Dati di esempio: titoli reali, voti e disponibilità dimostrativi. Nell'app vera arrivano da TMDB.
 const M=[
@@ -224,9 +234,51 @@ const M=[
 {t:"Gomorra",y:2014,k:"s",g:["Crime","Drammatico"],c:["IT"],r:8.2,m:5,d:"Stefano Sollima",a:["Marco D'Amore","Salvatore Esposito","Fortunato Cerlino"],s:"Il potere e le faide di un clan camorrista a Napoli, dal punto di vista di chi lo vive dall'interno.",h:5},
 {t:"Dark",y:2017,k:"s",g:["Fantascienza","Giallo","Drammatico"],c:["DE"],r:8.7,m:3,d:"Baran bo Odar",a:["Louis Hofmann","Lisa Vicari"],s:"La sparizione di un ragazzo in una cittadina tedesca svela legami tra quattro famiglie lungo diverse epoche.",h:230},
 {t:"The Crown",y:2016,k:"s",g:["Drammatico","Storico"],c:["UK"],r:8.2,m:6,d:"Peter Morgan",a:["Claire Foy","Olivia Colman","Imelda Staunton"],s:"Il regno di Elisabetta II, tra decisioni di stato e conflitti privati della famiglia reale.",h:260},
-{t:"Chernobyl",y:2019,k:"s",g:["Drammatico","Storico"],c:["US","UK"],r:9.3,m:1,d:"Craig Mazin",a:["Jared Harris","Stellan Skarsgård","Emily Watson"],s:"Il disastro nucleare del 1986 e il tentativo di contenerlo, visto da scienziati, politici e gente comune.",h:70}
+{t:"Chernobyl",y:2019,k:"s",g:["Drammatico","Storico"],c:["US","UK"],r:9.3,m:1,d:"Craig Mazin",a:["Jared Harris","Stellan Skarsgård","Emily Watson"],s:"Il disastro nucleare del 1986 e il tentativo di contenerlo, visto da scienziati, politici e gente comune.",h:70},
+{t:"Quo vado?",y:2016,k:"f",g:["Commedia","Comico"],c:["IT"],r:7.0,m:86,d:"Gennaro Nunziante",a:["Checco Zalone","Eleonora Giovanardi","Sonia Bergamasco","Lino Banfi"],s:"Un impiegato pubblico ossessionato dal posto fisso rifiuta ogni buonuscita e, trasferito sempre più lontano, finisce fino al Polo Nord.",h:45,q:0.1},
+{t:"Benvenuti al Sud",y:2010,k:"f",g:["Commedia"],c:["IT"],r:6.6,m:102,d:"Luca Miniero",a:["Claudio Bisio","Alessandro Siani","Angela Finocchiaro"],s:"Un direttore di posta lombardo, trasferito per punizione in un paesino del Cilento, scopre che il Sud non è come lo immaginava.",h:25,q:0.1},
+{t:"Perfetti sconosciuti",y:2016,k:"f",g:["Commedia","Drammatico"],c:["IT"],r:7.6,m:97,d:"Paolo Genovese",a:["Giuseppe Battiston","Anna Foglietta","Marco Giallini","Edoardo Leo","Valerio Mastandrea","Alba Rohrwacher"],s:"A cena tra amici, sette persone mettono i telefoni sul tavolo e decidono di condividere ogni messaggio e ogni chiamata in arrivo.",h:330,q:0.3},
+{t:"Il sorpasso",y:1962,k:"f",g:["Commedia","Drammatico"],c:["IT"],r:8.0,m:105,d:"Dino Risi",a:["Vittorio Gassman","Jean-Louis Trintignant","Catherine Spaak"],s:"Un ferragosto romano: uno spaccone in Lancia Aurelia trascina un timido studente in un viaggio spericolato lungo la costa.",h:35,q:0.4},
+{t:"Romanzo criminale",y:2005,k:"f",g:["Crime","Drammatico"],c:["IT"],r:7.6,m:153,d:"Michele Placido",a:["Kim Rossi Stuart","Pierfrancesco Favino","Claudio Santamaria","Riccardo Scamarcio"],s:"Dagli anni Settanta agli Ottanta, un gruppo di giovani della periferia romana costruisce una banda che prende in mano la città.",h:10,q:0.3},
+{t:"Il traditore",y:2019,k:"f",g:["Drammatico","Crime","Storico"],c:["IT","FR","DE"],r:7.5,m:151,d:"Marco Bellocchio",a:["Pierfrancesco Favino","Maria Fernanda Cândido","Luigi Lo Cascio"],s:"La storia del boss che decise di collaborare con la giustizia e fece luce su Cosa Nostra nel maxiprocesso di Palermo.",h:0,q:0.6},
+{t:"Scream",y:1996,k:"f",g:["Horror","Thriller","Giallo"],c:["US"],r:7.4,m:111,d:"Wes Craven",a:["Neve Campbell","Courteney Cox","David Arquette"],s:"In una cittadina americana un killer mascherato telefona alle sue vittime e le sfida con domande sui film dell'orrore.",h:350,q:0.2},
+{t:"L'esorcista",y:1973,k:"f",g:["Horror","Drammatico"],c:["US"],r:8.1,m:122,d:"William Friedkin",a:["Ellen Burstyn","Max von Sydow","Linda Blair"],s:"Una madre chiede aiuto a due sacerdoti quando la figlia dodicenne cambia in modo sempre più spaventoso.",h:5,q:0.3},
+{t:"Knives Out - Cena con delitto",y:2019,k:"f",g:["Giallo","Commedia","Crime"],c:["US"],r:7.9,m:130,d:"Rian Johnson",a:["Daniel Craig","Ana de Armas","Chris Evans","Jamie Lee Curtis"],s:"Il giorno dopo il compleanno di un celebre scrittore di gialli, l'uomo viene trovato morto e un investigatore interroga tutta la famiglia.",h:20,q:0.2},
+{t:"Die Hard - Trappola di cristallo",y:1988,k:"f",g:["Azione","Thriller"],c:["US"],r:8.2,m:132,d:"John McTiernan",a:["Bruce Willis","Alan Rickman","Bonnie Bedelia"],s:"Un poliziotto in visita alla moglie la vigilia di Natale si ritrova solo contro un gruppo di terroristi in un grattacielo.",h:15,q:0.1},
+{t:"Casino Royale",y:2006,k:"f",g:["Azione","Thriller"],c:["UK","US"],r:8.0,m:144,d:"Martin Campbell",a:["Daniel Craig","Eva Green","Mads Mikkelsen"],s:"Alla sua prima missione da 007, James Bond affronta al tavolo da poker un finanziatore del terrorismo.",h:215,q:0.2},
+{t:"Il re leone",y:1994,k:"f",g:["Animazione","Familiare","Musical"],c:["US"],r:8.5,m:88,d:"Roger Allers, Rob Minkoff",a:["Matthew Broderick","Jeremy Irons","James Earl Jones"],s:"Il piccolo leone Simba, erede al trono, fugge dopo la morte del padre e deve decidere se tornare a prendersi il suo posto.",h:40,q:0.1},
+{t:"La città incantata",y:2001,k:"f",g:["Animazione","Fantasy","Avventura"],c:["JP"],r:8.6,m:125,d:"Hayao Miyazaki",a:["Rumi Hiiragi","Miyu Irino"],s:"Una bambina finisce in un mondo di spiriti e deve lavorare in uno stabilimento termale per salvare i genitori.",h:170,q:0.5},
+{t:"KPop Demon Hunters",y:2025,k:"f",g:["Animazione","Musical","Fantasy"],c:["US"],r:7.6,m:100,d:"Maggie Kang, Chris Appelhans",a:["Arden Cho","May Hong","Ji-young Yoo"],s:"Tre popstar coreane di giorno riempiono gli stadi e di notte combattono i demoni che minacciano i loro fan.",h:300,q:0.1},
+{t:"FolleMente",y:2024,k:"f",g:["Animazione","Familiare","Commedia"],c:["US"],r:7.6,m:96,d:"Kelsey Mann",a:["Amy Poehler","Maya Hawke","Kensington Tallman"],s:"Con l'adolescenza arrivano nuove emozioni nella testa di Riley, e le vecchie non sono contente.",h:50,q:0.1},
+{t:"Star Wars: Una nuova speranza",y:1977,k:"f",g:["Fantascienza","Avventura"],c:["US"],r:8.6,m:121,d:"George Lucas",a:["Mark Hamill","Harrison Ford","Carrie Fisher"],s:"Un giovane contadino si unisce a un contrabbandiere e a una principessa ribelle per sfidare il potere dell'Impero.",h:210,q:0.1},
+{t:"Ritorno al futuro",y:1985,k:"f",g:["Fantascienza","Commedia","Avventura"],c:["US"],r:8.5,m:116,d:"Robert Zemeckis",a:["Michael J. Fox","Christopher Lloyd","Lea Thompson"],s:"Un liceale viaggia per sbaglio nel 1955 con una macchina del tempo e rischia di impedire l'incontro tra i suoi genitori.",h:20,q:0.1},
+{t:"Il signore degli anelli: La compagnia dell'anello",y:2001,k:"f",g:["Fantasy","Avventura"],c:["US"],r:8.9,m:178,d:"Peter Jackson",a:["Elijah Wood","Ian McKellen","Viggo Mortensen"],s:"Un giovane hobbit riceve un anello potentissimo e parte con otto compagni per distruggerlo prima che torni al suo creatore.",h:120,q:0.2},
+{t:"Harry Potter e la pietra filosofale",y:2001,k:"f",g:["Fantasy","Familiare","Avventura"],c:["UK","US"],r:7.6,m:152,d:"Chris Columbus",a:["Daniel Radcliffe","Emma Watson","Rupert Grint"],s:"A undici anni un orfano scopre di essere un mago e inizia a frequentare la scuola di magia di Hogwarts.",h:270,q:0.1},
+{t:"Titanic",y:1997,k:"f",g:["Romantico","Drammatico"],c:["US"],r:7.9,m:194,d:"James Cameron",a:["Leonardo DiCaprio","Kate Winslet","Billy Zane"],s:"Su un transatlantico destinato a un naufragio storico, una ragazza altolocata e un artista squattrinato si innamorano.",h:205,q:0.1},
+{t:"Notting Hill",y:1999,k:"f",g:["Romantico","Commedia"],c:["UK","US"],r:7.2,m:124,d:"Roger Michell",a:["Julia Roberts","Hugh Grant","Rhys Ifans"],s:"Il gestore di una piccola libreria londinese incontra per caso una celebre attrice americana e se ne innamora.",h:35,q:0.1},
+{t:"Quasi amici",y:2011,k:"f",g:["Commedia","Drammatico"],c:["FR"],r:8.5,m:112,d:"Olivier Nakache, Éric Toledano",a:["François Cluzet","Omar Sy"],s:"Un ricco parigino paralizzato assume come badante un ragazzo di periferia: nasce un'amicizia improbabile.",h:30,q:0.2},
+{t:"Léon",y:1994,k:"f",g:["Azione","Thriller","Crime"],c:["FR","US"],r:8.5,m:110,d:"Luc Besson",a:["Jean Reno","Gary Oldman","Natalie Portman"],s:"Un killer solitario prende con sé la dodicenne rimasta sola dopo la strage della sua famiglia.",h:345,q:0.3},
+{t:"Il labirinto del fauno",y:2006,k:"f",g:["Fantasy","Guerra","Drammatico"],c:["ES"],r:8.2,m:118,d:"Guillermo del Toro",a:["Ivana Baquero","Sergi López","Maribel Verdú"],s:"Nella Spagna franchista del 1944 una bambina scopre un mondo magico che le affida tre prove.",h:160,q:0.6},
+{t:"La casa di carta",y:2017,k:"s",g:["Azione","Crime","Thriller"],c:["ES"],r:8.2,m:5,d:"Álex Pina",a:["Úrsula Corberó","Álvaro Morte","Itziar Ituño"],s:"Un uomo detto il Professore recluta otto rapinatori per assaltare la Zecca di Stato spagnola e restare chiusi dentro con gli ostaggi.",h:0,q:0.1},
+{t:"Squid Game",y:2021,k:"s",g:["Thriller","Drammatico"],c:["KR"],r:8.0,m:3,d:"Hwang Dong-hyuk",a:["Lee Jung-jae","Park Hae-soo","Wi Ha-joon"],s:"Centinaia di persone piene di debiti accettano di partecipare a giochi infantili mortali per un premio enorme.",h:340,q:0.2},
+{t:"Parasite",y:2019,k:"f",g:["Thriller","Drammatico","Commedia"],c:["KR"],r:8.5,m:132,d:"Bong Joon-ho",a:["Song Kang-ho","Choi Woo-shik","Park So-dam"],s:"Una famiglia povera si infiltra, uno alla volta, al servizio di una famiglia ricchissima.",h:140,q:0.6},
+{t:"Peaky Blinders",y:2013,k:"s",g:["Crime","Drammatico"],c:["UK"],r:8.7,m:6,d:"Steven Knight",a:["Cillian Murphy","Helen McCrory","Paul Anderson"],s:"Nella Birmingham del primo dopoguerra, la famiglia Shelby guida una banda e punta in alto.",h:25,q:0.3},
+{t:"Bridgerton",y:2020,k:"s",g:["Romantico","Drammatico","Storico"],c:["US","UK"],r:7.3,m:4,d:"Chris Van Dusen",a:["Phoebe Dynevor","Regé-Jean Page","Jonathan Bailey"],s:"Nella Londra dell'alta società d'inizio Ottocento, ogni stagione segue l'amore e gli intrighi di una famiglia diversa.",h:320,q:0.1},
+{t:"Stranger Things",y:2016,k:"s",g:["Fantascienza","Horror","Drammatico"],c:["US"],r:8.6,m:5,d:"Matt e Ross Duffer",a:["Millie Bobby Brown","Finn Wolfhard","Winona Ryder"],s:"Negli anni Ottanta, a Hawkins, un ragazzino scompare e un gruppo di amici scopre che qualcosa di oscuro si nasconde in città.",h:355,q:0.1},
+{t:"Friends",y:1994,k:"s",g:["Commedia"],c:["US"],r:8.9,m:10,d:"David Crane, Marta Kauffman",a:["Jennifer Aniston","Courteney Cox","Lisa Kudrow"],s:"Sei amici sulla trentina vivono tra amori, lavoro e caffè nel cuore di New York.",h:40,q:0.1},
+{t:"Il Trono di Spade",y:2011,k:"s",g:["Fantasy","Drammatico","Avventura"],c:["US","UK"],r:9.2,m:8,d:"D.B. Weiss, David Benioff",a:["Emilia Clarke","Kit Harington","Peter Dinklage"],s:"Famiglie nobili si contendono il Trono di Spade mentre una minaccia antica si risveglia oltre la Barriera.",h:230,q:0.2},
+{t:"L'amica geniale",y:2018,k:"s",g:["Drammatico"],c:["IT"],r:8.3,m:4,d:"Saverio Costanzo",a:["Margherita Mazzucco","Gaia Girace","Elisa Del Genio"],s:"Due ragazze di un rione di Napoli crescono tra amicizia e rivalità dagli anni Cinquanta in poi.",h:15,q:0.5},
+{t:"Super Size Me",y:2004,k:"f",g:["Documentario","Comico"],c:["US"],r:7.2,m:100,d:"Morgan Spurlock",a:["Morgan Spurlock"],s:"Per trenta giorni un regista mangia solo da McDonald's e documenta cosa accade al suo corpo.",h:50,q:0.4},
+{t:"La La Land",y:2016,k:"f",g:["Musical","Romantico","Drammatico"],c:["US"],r:8.0,m:128,d:"Damien Chazelle",a:["Ryan Gosling","Emma Stone","John Legend"],s:"A Los Angeles un pianista jazz e un'aspirante attrice inseguono i propri sogni e il loro amore mette tutto alla prova.",h:260,q:0.3},
+{t:"Salvate il soldato Ryan",y:1998,k:"f",g:["Guerra","Drammatico","Azione"],c:["US"],r:8.6,m:169,d:"Steven Spielberg",a:["Tom Hanks","Matt Damon","Tom Sizemore"],s:"Dopo lo sbarco in Normandia, una squadra di soldati va a cercare un paracadutista il cui fratello è morto in guerra.",h:100,q:0.3},
+{t:"Il gladiatore",y:2000,k:"f",g:["Azione","Storico","Drammatico"],c:["US","UK"],r:8.5,m:155,d:"Ridley Scott",a:["Russell Crowe","Joaquin Phoenix","Connie Nielsen"],s:"Un generale romano tradito diventa gladiatore e cerca vendetta contro l'imperatore.",h:30,q:0.2},
+{t:"Oppenheimer",y:2023,k:"f",g:["Storico","Drammatico"],c:["US","UK"],r:8.3,m:180,d:"Christopher Nolan",a:["Cillian Murphy","Emily Blunt","Robert Downey Jr."],s:"Il fisico che guidò il progetto della prima bomba atomica e le conseguenze delle sue scelte.",h:35,q:0.4},
+{t:"Conclave",y:2024,k:"f",g:["Thriller","Drammatico"],c:["UK","US"],r:7.4,m:120,d:"Edward Berger",a:["Ralph Fiennes","Stanley Tucci","John Lithgow","Isabella Rossellini"],s:"Alla morte del Papa, i cardinali si chiudono in Vaticano per eleggerne uno nuovo e emergono segreti e ambizioni.",h:350,q:0.4},
+{t:"Anora",y:2024,k:"f",g:["Commedia","Drammatico","Romantico"],c:["US"],r:7.6,m:139,d:"Sean Baker",a:["Mikey Madison","Mark Eydelshteyn","Yura Borisov"],s:"Una ballerina di Brooklyn sposa d'impulso il figlio di un oligarca russo e la famiglia di lui prova a far annullare tutto.",h:330,q:0.7},
+{t:"Gone Girl - L'amore bugiardo",y:2014,k:"f",g:["Thriller","Giallo","Drammatico"],c:["US"],r:8.1,m:149,d:"David Fincher",a:["Ben Affleck","Rosamund Pike"],s:"Nel giorno del quinto anniversario di nozze una donna scompare e i sospetti ricadono sul marito.",h:15,q:0.3}
 ];
-M.forEach((x,i)=>{x.id=i});
+const QOLD=[0.8, 0.4, 0.5, 0.3, 0.5, 0.7, 0.5, 0.5, 0.3, 0.95, 0.5, 0.2, 0.2, 0.3, 0.6, 0.4, 0.95, 0.75, 0.8, 0.1, 0.4, 0.4, 0.4, 0.6, 0.2, 0.3, 0.2, 0.5, 0.4, 0.4, 0.2, 0.4],SEED=["Quo vado?", "Il Padrino", "Star Wars: Una nuova speranza", "Quasi amici", "Il re leone", "Die Hard - Trappola di cristallo", "Titanic", "La casa di carta", "Il signore degli anelli: La compagnia dell'anello", "Squid Game", "Il silenzio degli innocenti", "La città incantata", "Friends", "Gomorra", "Scream", "Oppenheimer", "La La Land", "Il buono, il brutto, il cattivo", "Il favoloso mondo di Amélie", "Parasite"];
+M.forEach((x,i)=>{x.id=i;if(x.q===undefined)x.q=QOLD[i]??.5;x.o=SEED.indexOf(x.t)});
 const PROV=["Netflix","Prime Video","Sky","NOW","Disney+","Apple TV+"],BUY=["Apple TV","Google Play","Rakuten TV","Chili","Amazon","Microsoft"];
 const ic={
  back:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
@@ -261,7 +313,8 @@ let S={step:"splash",subs:{},fix:{},keep:2,tab:"swipe",sk:[],kind:"both",genres:
 const $=s=>document.querySelector(s),app=$("#app");
 const save=()=>{try{localStorage.setItem("mr1",JSON.stringify(S))}catch(e){}window.claude?.hot?.snapshot?.(()=>S)};
 const poster=(m,cls="")=>{const mark=S.like.includes(m.id)?"👍":S.wl.includes(m.id)?"➕":"";
- return `<button class="poster ${cls}" data-act="open" data-id="${m.id}" style="background:linear-gradient(160deg,hsl(${m.h},55%,38%),hsl(${(m.h+40)%360},60%,14%) 70%),#111"><span class="pr">★ ${m.r.toFixed(1)}</span><span class="pt">${m.t}</span><span class="py">${m.y}${m.k==="s"?" · Serie":""}</span><span class="mk">${mark}</span></button>`};
+ const bg=m.img?`background:#111 url(${TM.img}w342${m.img}) center/cover`:`background:linear-gradient(160deg,hsl(${m.h},55%,38%),hsl(${(m.h+40)%360},60%,14%) 70%),#111`;
+ return `<button class="poster ${cls} ${m.img?"im":""}" data-act="open" data-id="${m.id}" style="${bg}"><span class="pr">★ ${m.r.toFixed(1)}</span><span class="pt">${m.t}</span><span class="py">${m.y}${m.k==="s"?" · Serie":""}</span><span class="mk">${mark}</span></button>`};
 const fmt=m=>m.k==="s"?`${m.m} ${m.m===1?"stagione":"stagioni"}`:`${String(Math.floor(m.m/60)).padStart(2,"0")}:${String(m.m%60).padStart(2,"0")}`;
 
 function score(m){let p=0;m.g.forEach(g=>{if(S.genres.includes(g))p+=2});if(m.c.some(c=>S.countries.includes(c)))p+=1;if(m.y>=S.y0&&m.y<=S.y1)p+=1;m.a.forEach(a=>{if(S.actors.includes(a))p+=3});if(S.kind!=="both"&&m.k===(S.kind==="f"?"f":"s"))p+=1;return p+m.r/20}
@@ -286,18 +339,63 @@ function savingsScreen(){
  if(!c.n)return `<div class="screen"><div class="scroll"><h1 class="t">Nessun abbonamento?</h1><p class="cap">Perfetto: nessuno spreco. Ti aiuto a scegliere cosa guardare e, se in futuro ne attivi uno, ti dico quando conviene.</p></div>${nav("go-subs","go-kind")}</div>`;
  return `<div class="screen"><div class="scroll"><h1 class="t">Quanto puoi risparmiare</h1><p class="cap">Se tieni attive solo alcune piattaforme alla volta e ruoti le altre.</p><div class="big"><div class="box"><div class="l">Oggi spendi</div><div class="v">${eur(c.tot)} <small style="font-size:13px;font-weight:500">al mese</small></div></div>${c.nr>1?`<div class="kp"><span>Ruotano insieme: <b id="kk">${c.k}</b> su ${c.nr}</span><input type="range" id="keep" min="1" max="${c.nr}" value="${c.k}" aria-label="Piattaforme attive insieme"></div>`:""}<div class="box g"><div class="l">Ruotando spenderesti circa</div><div class="v"><span id="rv">${eur(c.rot)}</span> <small style="font-size:13px;font-weight:500">al mese</small></div><div class="l" id="sl" style="margin-top:8px">${c.save>0?`Risparmi circa <b style="color:#fff">${eur(c.save*12)}</b> all'anno`:"Con queste scelte non c'è margine di risparmio"}</div></div></div><p class="mini" style="margin-top:10px">${c.fixed?`Gli abbonamenti che tieni sempre (${c.fixed}) restano nel conto e non li ruoto. `:""}È una stima: presume di guardare una o due piattaforme per volta e di riattivare le altre quando c'è un titolo che ti interessa. Più avanti ti dirò io quando conviene attivarne una, in base ai tuoi gusti.</p></div>${nav("go-subs","go-kind")}</div>`}
 
+
+
+const TM={img:"https://image.tmdb.org/t/p/",base:"https://api.themoviedb.org/3"},TS={state:"off",n:0,err:""};
+const tmKey=()=>{try{return localStorage.getItem("mr_tmdb")||""}catch(e){return""}};
+async function tmGet(path,params){const k=tmKey(),hd={},u=new URL(TM.base+path);Object.entries({language:"it-IT",...params}).forEach(([a,b])=>u.searchParams.set(a,b));if(k.length>40)hd.Authorization="Bearer "+k;else u.searchParams.set("api_key",k);const r=await fetch(u,{headers:hd});if(!r.ok){const e=new Error("HTTP "+r.status);e.status=r.status;throw e}return r.json()}
+function tmApply(m,x){if(!x)return;m.img=x.img;m.bd=x.bd;if(x.s)m.s=x.s;if(x.r>0)m.r=x.r;if(x.m)m.m=x.m;if(x.d)m.d=x.d;if(x.a&&x.a.length)m.a=x.a;m.prov=x.prov;m.buy=x.buy;m.real=true}
+async function tmFetchOne(m){const type=m.k==="s"?"tv":"movie",yk=m.k==="s"?"first_air_date":"release_date";
+ const qs=[m.t,m.t.split(" - ")[0],m.t.split(":")[0]].filter((v,i,a)=>a.indexOf(v)===i);let hit=null;
+ for(const q of qs){const r=await tmGet("/search/"+type,{query:q});const L=r.results||[];hit=L.find(x=>Math.abs(+String(x[yk]||"0").slice(0,4)-m.y)<=1)||null;if(hit)break}
+ if(!hit)return null;
+ const dt=await tmGet("/"+type+"/"+hit.id,{append_to_response:"credits,watch/providers"});
+ const it=(dt["watch/providers"]&&dt["watch/providers"].results&&dt["watch/providers"].results.IT)||{};const nm=a=>[...new Set((a||[]).map(p=>p.provider_name))];
+ const dir=type==="movie"?((dt.credits&&dt.credits.crew)||[]).filter(c=>c.job==="Director").map(c=>c.name).join(", "):(dt.created_by||[]).map(c=>c.name).join(", ");
+ return{img:dt.poster_path,bd:dt.backdrop_path,s:dt.overview,r:Math.round((dt.vote_average||0)*10)/10,m:type==="movie"?dt.runtime:dt.number_of_seasons,d:dir,a:((dt.credits&&dt.credits.cast)||[]).slice(0,4).map(c=>c.name),prov:nm(it.flatrate),buy:nm([...(it.rent||[]),...(it.buy||[])])}}
+async function tmEnrich(manual){if(!tmKey()){TS.state="off";return}
+ let C=null;try{C=JSON.parse(localStorage.getItem("mr_tmc")||"null")}catch(e){}
+ const ok=C&&Date.now()-C.t<90*864e5,cache=ok?C.d:{};TS.state="loading";TS.n=0;TS.err="";if(S.step==="tmdb")render();
+ const order=[...M].sort((a,b)=>(a.o<0?99:a.o)-(b.o<0?99:b.o));let i=0,fail=0,stop=false;
+ const upd=()=>{const e=document.getElementById("tmp");if(e)e.textContent=TS.n+" / "+M.length};
+ const worker=async()=>{while(i<order.length&&!stop){const m=order[i++],key=m.t+"|"+m.y;try{let x=cache[key];if(!x){x=await tmFetchOne(m);if(x)cache[key]=x}tmApply(m,x)}catch(e){if(e.status===401||e.status===403){stop=true;TS.err="Chiave non valida o non autorizzata (errore "+e.status+")."}else fail++}TS.n++;upd();if(TS.n===20&&S.step==="main"&&!document.querySelector("#sc[data-drag]"))render()}};
+ await Promise.all([worker(),worker(),worker(),worker()]);
+ if(TS.err){TS.state="error";try{localStorage.removeItem("mr_tmdb")}catch(e){}}else{TS.state="ready";try{localStorage.setItem("mr_tmc",JSON.stringify({t:ok?C.t:Date.now(),d:cache}))}catch(e){}}
+ if(!document.querySelector("#sc[data-drag]"))render()}
+function tmdbScreen(){const on=!!tmKey(),st=TS.state;
+ const status=st==="loading"?`<p class="stp2"><b>Carico i titoli veri da TMDB…</b> <span id="tmp">${TS.n} / ${M.length}</span></p>`:st==="ready"?`<p class="stp2"><b>Collegato.</b> Titoli, locandine e sinossi arrivano da TMDB.</p>`:st==="error"?`<p class="stp2" style="color:#ff8a8a"><b>${TS.err}</b> Ho tolto la chiave: ricontrolla e incollala di nuovo.</p>`:"";
+ return `<div class="screen"><button class="back" data-act="tm-back" aria-label="Indietro">${ic.back}</button><div class="scroll"><h1 class="t" style="padding-top:56px">Titoli veri da TMDB</h1>${status}<p class="stp2">Per vedere film veri con locandine e sinossi serve la tua chiave personale di TMDB:<br><b>1.</b> Accedi a themoviedb.org, poi Impostazioni, poi API.<br><b>2.</b> Richiedi una chiave per uso personale (la dichiarazione la fai tu).<br><b>3.</b> Copia il <b>Token di accesso in lettura</b> e incollalo qui sotto.</p><input id="tmk" class="tmk" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${on?"Chiave già salvata su questo dispositivo":"Incolla qui il token"}"><button class="cta" data-act="tmsave">${on?"Sostituisci e ricarica":"Salva e carica i titoli"}</button>${on?`<button class="cta sec" data-act="tmre">Ricarica i dati</button><button class="cta sec" data-act="tmrm">Rimuovi la chiave</button>`:""}<p class="attr">La chiave resta solo in questo browser, su questo dispositivo: non viene inviata a me e non è nel sito pubblico. Uso personale e non commerciale.</p><p class="attr">Questo prodotto usa le API di TMDB ma non è approvato né certificato da TMDB. Dati sulla disponibilità: JustWatch.</p></div></div>`}
+function keysOf(m){const e=m.y<1980?"Classici (prima del 1980)":m.y<2000?"Anni '80 e '90":m.y<2015?"Anni 2000 e 2010":"Recenti (dal 2015)";return[...m.g.map(x=>"g:"+x),...m.c.map(x=>"c:"+x),"e:"+e,"k:"+m.k,"q:"+(m.q<.35?"Popolare":m.q>.65?"D'autore":"Di mezzo")]}
+function taste(){const T={};const add=(ids,w)=>ids.forEach(id=>{const m=M[id];if(!m)return;keysOf(m).forEach(k=>{const t=T[k]||(T[k]={s:0,n:0});t.s+=w;t.n++})});add(S.like,1);add(S.wl,.7);add(S.dis,-1);return T}
+const decided=()=>S.like.length+S.dis.length+S.wl.length;
+function util(m,T){const ks=keysOf(m);let ex=0,xp=0;ks.forEach(k=>{const t=T[k];ex+=t?t.s/(t.n+1):0;xp+=.6/(1+(t?t.n:0))});return(ex+xp)/ks.length*3+m.r/40}
+function deck(){const done=m=>S.like.includes(m.id)||S.dis.includes(m.id)||S.wl.includes(m.id);
+ let q=[...M].filter(m=>(S.kind==="both"||m.k===S.kind)&&!done(m));
+ const fresh=q.filter(m=>!S.sk.includes(m.id));if(fresh.length)q=fresh;
+ if(decided()<20){const sd=q.filter(m=>m.o>=0).sort((a,b)=>a.o-b.o),rest=q.filter(m=>m.o<0).sort((a,b)=>score(b)-score(a));return[...sd,...rest]}
+ const T=taste();return q.sort((a,b)=>util(b,T)-util(a,T))}
+const cname=c=>(COUNTRIES.find(x=>x[0]===c)||[0,c])[1];
+function mapScreen(){const T=taste(),dec=decided();
+ const list=p=>Object.entries(T).filter(([k])=>k.startsWith(p)).map(([k,v])=>({k:k.slice(2),v:v.s/Math.max(v.n,1),n:v.n}));
+ const bars=(a,f)=>a.map(x=>`<div class="bar"><span class="nm">${f?f(x.k):x.k}</span><span class="tr"><i style="width:${Math.max(6,Math.round(Math.abs(x.v)*100))}%"></i></span></div>`).join("");
+ const pos=a=>a.filter(x=>x.v>0).sort((x,y)=>y.v-x.v);
+ const g=list("g:"),c=list("c:"),e=list("e:").filter(x=>x.n>=2),k=list("k:"),q=list("q:");
+ const neg=[...g,...c.map(x=>({...x,k:cname(x.k)}))].filter(x=>x.v<0).sort((x,y)=>x.v-y.v).slice(0,3);
+ const sec=(t,b)=>b?`<div class="row2"><h3>${t}</h3>${b}</div>`:"";
+ return `<div class="screen map"><div class="fh"><b>La tua mappa dei gusti</b></div><div class="scroll"><p class="cap" style="padding:0 16px">Dopo ${dec} scelte. Più rispondi, più diventa precisa.</p>${sec("Generi che ti piacciono",bars(pos(g).slice(0,5)))}${sec("Paesi",bars(pos(c).slice(0,4),cname))}${sec("Epoca",bars(pos(e).slice(0,3)))}${sec("Film o serie",bars(pos(k),x=>x==="f"?"Film":"Serie"))}${sec("Stile",bars(pos(q)))}${sec("Meno nelle tue corde",neg.map(x=>`<div class="bar neg"><span class="nm">${x.k}</span><span class="tr"><i style="width:${Math.max(6,Math.round(Math.abs(x.v)*100))}%"></i></span></div>`).join(""))}<button class="cta" data-act="map-back">Continua a scoprire</button><div style="height:20px"></div></div></div>`}
 function swipeAct(k){const el=$("#sc");if(!el||el.dataset.busy)return;el.dataset.busy=1;const id=+el.dataset.id;
  const to={l:[520,-30,16],d:[-520,-30,-16],w:[0,-620,0],s:[0,60,0]}[k];
  el.style.transition="transform .28s ease-in, opacity .28s";el.style.transform=`translate(${to[0]}px,${to[1]}px) rotate(${to[2]}deg)`;el.style.opacity=0;
  setTimeout(()=>{const rm=(a)=>{const i=S[a].indexOf(id);if(i>-1)S[a].splice(i,1)};
   if(k==="l"){rm("dis");if(!S.like.includes(id))S.like.push(id)}else if(k==="d"){rm("like");if(!S.dis.includes(id))S.dis.push(id)}else if(k==="w"){if(!S.wl.includes(id))S.wl.push(id)}else{S.sk.push(id)}
+  const dc=decided();if(k!=="s"&&(dc===20||dc===50))S.step="map";
   render()},270)}
 function bindSwipe(){const el=$("#sc");if(!el)return;let x0=0,y0=0,dx=0,dy=0,on=false,moved=false;
  const st=(c)=>el.querySelector(c);
- el.addEventListener("pointerdown",e=>{on=true;moved=false;x0=e.clientX;y0=e.clientY;el.setPointerCapture(e.pointerId);el.style.transition="none"});
+ el.addEventListener("pointerdown",e=>{el.dataset.drag=1;on=true;moved=false;x0=e.clientX;y0=e.clientY;el.setPointerCapture(e.pointerId);el.style.transition="none"});
  el.addEventListener("pointermove",e=>{if(!on)return;dx=e.clientX-x0;dy=e.clientY-y0;if(Math.abs(dx)+Math.abs(dy)>6)moved=true;el.style.transform=`translate(${dx}px,${dy}px) rotate(${dx/18}deg)`;
   st(".stp.l").style.opacity=Math.min(1,Math.max(0,dx/90));st(".stp.d").style.opacity=Math.min(1,Math.max(0,-dx/90));st(".stp.w").style.opacity=Math.min(1,Math.max(0,-dy/90))*(Math.abs(dy)>Math.abs(dx)?1:0)});
- const end=()=>{if(!on)return;on=false;
+ const end=()=>{if(!on)return;on=false;delete el.dataset.drag;
   if(!moved){S.detail=+el.dataset.id;S.step="detail";render();return}
   if(dx>110)return swipeAct("l");if(dx<-110)return swipeAct("d");if(dy<-110&&Math.abs(dy)>Math.abs(dx))return swipeAct("w");
   el.style.transition="transform .2s";el.style.transform="";dx=dy=0;el.querySelectorAll(".stp").forEach(s=>s.style.opacity=0)};
@@ -312,6 +410,8 @@ function render(){
  else if(S.step==="years")h=`<div class="screen"><div class="scroll"><h1 class="t">Anni</h1><p class="cap">Seleziona l'intervallo temporale di uscita dei tuoi film preferiti</p>${dots(2)}<div class="range"><div class="tr"></div><div class="fi" id="fi"></div><input type="range" id="r0" min="1920" max="2026" value="${S.y0}" aria-label="Anno iniziale"><input type="range" id="r1" min="1920" max="2026" value="${S.y1}" aria-label="Anno finale"></div><div class="yl" id="yl"></div><h1 class="t" style="margin-top:6px">Nazioni</h1><p class="cap">Seleziona il paese di produzione dei tuoi film preferiti</p><div class="flags">${COUNTRIES.map(([c,n])=>`<button class="flag ${S.countries.includes(c)?"on":""}" data-act="country" data-c="${c}">${flag(c)}<span>${n}</span></button>`).join("")}</div></div>${nav("go-genres","go-actors")}</div>`;
  else if(S.step==="actors")h=`<div class="screen"><div class="scroll"><h1 class="t">Attori preferiti</h1><p class="cap">Se vuoi puoi selezionare i tuoi attori preferiti.</p>${dots(3)}<div class="actors">${ACTORS.map(n=>{const i=n.split(" ").map(w=>w[0]).slice(0,2).join(""),hu=[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%360;return `<button class="actor ${S.actors.includes(n)?"on":""}" data-act="actor" data-n="${n}"><span class="face" style="background:linear-gradient(150deg,hsl(${hu},35%,38%),hsl(${hu},40%,16%))">${i}<span class="ck">${ic.chk}</span></span>${n}</button>`}).join("")}</div></div>${nav("go-years","go-feed")}</div>`;
  else if(S.step==="detail")h=detail();
+ else if(S.step==="map")h=mapScreen();
+ else if(S.step==="tmdb")h=tmdbScreen();
  else h=main();
  app.innerHTML=h;
  after();save();
@@ -334,17 +434,15 @@ function main(){
  const tabs=[["swipe","Scopri",ic.social],["feed","Feed",ic.feed],["ai","AI",ic.ai],["search","Cerca",ic.search],["lib","Cineteca",ic.film]];
  let body="";
  if(S.tab==="swipe"){
-  const done=m=>S.like.includes(m.id)||S.dis.includes(m.id)||S.wl.includes(m.id);
-  let q=[...M].filter(m=>(S.kind==="both"||m.k===S.kind)&&!done(m)).sort((a,b)=>score(b)-score(a));
-  const fresh=q.filter(m=>!S.sk.includes(m.id));if(fresh.length)q=fresh;
-  const card=(m,cls)=>`<div class="sc ${cls}" ${cls?"":'id="sc"'} data-id="${m.id}"><div class="hr" style="background:radial-gradient(circle at 70% 25%,hsl(${m.h},62%,46%),transparent 55%),linear-gradient(160deg,hsl(${m.h},52%,30%),hsl(${(m.h+60)%360},50%,8%))"></div>${cls?"":'<div class="stp l">MI PIACE</div><div class="stp d">NO</div><div class="stp w">WATCHLIST</div>'}<div class="ft"><h2>${m.t}</h2><div class="mt"><span><span class="star">★</span> <b>${m.r.toFixed(1)}</b></span><span>${fmt(m)}</span><span>${m.y}</span><span>${m.g.slice(0,2).join(", ")}</span></div><p>${m.s}</p></div></div>`;
-  body=q.length?`<div class="fh"><b>Scopri</b><span class="me">${ic.user}</span></div><div class="swv"><div class="deck">${q[1]?card(q[1],"nx"):""}${card(q[0],"")}</div><div class="swb"><button class="ds" data-act="swd" aria-label="Non mi piace">${ic.down}</button><button class="sk" data-act="sws" aria-label="Salta">↻</button><button class="wlb" data-act="sww" aria-label="Watchlist">${ic.wl}</button><button class="lk" data-act="swl" aria-label="Mi piace">${ic.up}</button></div><div class="swn">Trascina: destra mi piace · sinistra no · su watchlist · tocca per i dettagli</div></div>`:`<div class="fh"><b>Scopri</b></div><div class="scroll"><div class="empty" style="padding-top:90px"><img src="${LOGO}" alt=""><br>Hai visto tutto per ora. Guarda la tua Cineteca.</div></div>`;
+  const q=deck();
+  const card=(m,cls)=>`<div class="sc ${cls}" ${cls?"":'id="sc"'} data-id="${m.id}"><div class="hr" style="${m.img?`background:#111 url(${TM.img}w780${m.img}) center top/cover`:`background:radial-gradient(circle at 70% 25%,hsl(${m.h},62%,46%),transparent 55%),linear-gradient(160deg,hsl(${m.h},52%,30%),hsl(${(m.h+60)%360},50%,8%))`}"></div>${cls?"":'<div class="stp l">MI PIACE</div><div class="stp d">NO</div><div class="stp w">WATCHLIST</div>'}<div class="ft"><h2>${m.t}</h2><div class="mt"><span><span class="star">★</span> <b>${m.r.toFixed(1)}</b></span><span>${fmt(m)}</span><span>${m.y}</span><span>${m.g.slice(0,2).join(", ")}</span></div><p>${m.s}</p></div></div>`;
+  body=q.length?`<div class="fh">${decided()>=5?`<button data-act="map" aria-label="Mappa dei gusti" style="position:absolute;left:14px;top:12px;font-size:12px;color:#cfd0da;border:1px solid var(--line);border-radius:14px;padding:5px 10px">Mappa</button>`:""}<b>Scopri</b><span class="me" data-act="settings">${ic.user}</span></div><div class="swv"><div class="deck">${q[1]?card(q[1],"nx"):""}${card(q[0],"")}</div><div class="swb"><button class="ds" data-act="swd" aria-label="Non mi piace">${ic.down}</button><button class="sk" data-act="sws" aria-label="Salta">↻</button><button class="wlb" data-act="sww" aria-label="Watchlist">${ic.wl}</button><button class="lk" data-act="swl" aria-label="Mi piace">${ic.up}</button></div><div class="swn">Trascina: destra mi piace · sinistra no · su watchlist · tocca per i dettagli</div></div>`:`<div class="fh"><b>Scopri</b></div><div class="scroll"><div class="empty" style="padding-top:90px"><img src="${LOGO}" alt=""><br>Hai visto tutto per ora. Guarda la tua Cineteca.</div></div>`;
  }else if(S.tab==="feed"){
   const mk=a=>a.map(m=>poster(m)).join("");
   const pers=[...M].filter(m=>(S.kind==="both"||m.k===S.kind)).sort((a,b)=>score(b)-score(a)).slice(0,10);
   const f=[...M].filter(m=>m.k==="f").sort((a,b)=>b.r-a.r).slice(0,10),s=[...M].filter(m=>m.k==="s").sort((a,b)=>b.r-a.r),pop=[...M].filter(m=>m.k==="f").sort((a,b)=>b.y-a.y).slice(0,10);
   const has=S.genres.length||S.countries.length||S.actors.length;
-  body=`<div class="fh"><b>MovieroboT</b><span class="me">${ic.user}</span></div><div class="scroll">${has?`<div class="row"><h2>Scelti per te</h2><div class="hs">${mk(pers)}</div></div>`:""}<div class="row"><h2>I Film più valutati su MovieroboT</h2><div class="hs">${mk(f)}</div></div><div class="row"><h2>Le Serie più valutate su MovieroboT</h2><div class="hs">${mk(s)}</div></div><div class="row"><h2>Film recenti</h2><div class="hs">${mk(pop)}</div></div><p class="demo">Prototipo con titoli di esempio. Locandine, voti e disponibilità vere arrivano da TMDB.</p><div style="height:20px"></div></div>`;
+  body=`<div class="fh"><b>MovieroboT</b><span class="me" data-act="settings">${ic.user}</span></div><div class="scroll">${has?`<div class="row"><h2>Scelti per te</h2><div class="hs">${mk(pers)}</div></div>`:""}<div class="row"><h2>I Film più valutati su MovieroboT</h2><div class="hs">${mk(f)}</div></div><div class="row"><h2>Le Serie più valutate su MovieroboT</h2><div class="hs">${mk(s)}</div></div><div class="row"><h2>Film recenti</h2><div class="hs">${mk(pop)}</div></div><p class="demo">${M.some(x=>x.real)?"Dati e immagini: TMDB. Questo prodotto usa le API di TMDB ma non è approvato né certificato da TMDB.":"Prototipo con titoli di esempio. Tocca il tuo profilo in alto per collegare TMDB e vedere i titoli veri."}</p><div style="height:20px"></div></div>`;
  }else if(S.tab==="search"){
   const q=S.q.trim().toLowerCase(),res=q?M.filter(m=>(m.t+" "+m.d+" "+m.a.join(" ")+" "+m.g.join(" ")).toLowerCase().includes(q)):[];
   body=`<div class="sbar">${ic.search.replace("currentColor","#9B96AB")}<input id="q" placeholder="Titolo, regista, attore, genere" value="${S.q.replace(/"/g,"&quot;")}" autocomplete="off"></div><div class="scroll">${q?(res.length?`<div class="grid">${res.map(m=>poster(m,"big")).join("")}</div>`:`<div class="empty">Nessun risultato per “${S.q.replace(/</g,"&lt;")}”.</div>`):`<div class="empty">Cerca un titolo, un regista, un attore o un genere.</div>`}</div>`;
@@ -358,12 +456,12 @@ function main(){
 }
 function detail(){
  const m=M[S.detail],on=a=>S[a].includes(m.id)?"on":"";
- const pv=[0,1,2,3,4,5].filter(i=>(m.id*7+i*3)%5<2).map(i=>PROV[i]).slice(0,3),bu=[0,1,2,3,4,5].filter(i=>(m.id+i)%2===0).map(i=>BUY[i]).slice(0,4);
- return `<div class="screen"><button class="back" data-act="close" aria-label="Indietro">${ic.back}</button><button class="seen ${on("seen")}" data-act="seen">${on("seen")?"Visto":"Visto?"} ${ic.chk}</button><div class="scroll"><div class="hero" style="background:radial-gradient(circle at 70% 30%,hsl(${m.h},60%,45%),transparent 55%),linear-gradient(160deg,hsl(${m.h},50%,28%),hsl(${(m.h+60)%360},50%,8%))"></div>
+ const pv=m.real?(m.prov||[]).slice(0,6):[0,1,2,3,4,5].filter(i=>(m.id*7+i*3)%5<2).map(i=>PROV[i]).slice(0,3),bu=m.real?(m.buy||[]).slice(0,6):[0,1,2,3,4,5].filter(i=>(m.id+i)%2===0).map(i=>BUY[i]).slice(0,4);
+ return `<div class="screen"><button class="back" data-act="close" aria-label="Indietro">${ic.back}</button><button class="seen ${on("seen")}" data-act="seen">${on("seen")?"Visto":"Visto?"} ${ic.chk}</button><div class="scroll"><div class="hero" style="${m.bd?`background:linear-gradient(transparent 40%,#0f111d),url(${TM.img}w780${m.bd}) center/cover`:`background:radial-gradient(circle at 70% 30%,hsl(${m.h},60%,45%),transparent 55%),linear-gradient(160deg,hsl(${m.h},50%,28%),hsl(${(m.h+60)%360},50%,8%))`}"></div>
  <div class="dh"><div class="tt"><h1>${m.t}</h1><div class="meta"><span><span class="star">★</span> <b>${m.r.toFixed(1)}</b> / 10</span><span>${fmt(m)}</span><span>${m.y}</span></div><div class="meta">${m.g.join(", ")}</div><button class="trailer" data-act="trailer">${ic.play} TRAILER</button></div>${poster(m)}</div>
  <div class="acts"><button class="dis ${on("dis")}" data-act="dis">${ic.down}Non mi piace</button><button class="like ${on("like")}" data-act="like">${ic.up}Mi piace</button><button class="wl ${on("wl")}" data-act="wl">${ic.wl}Watchlist</button></div>
  <div class="sec"><h3>Sinossi</h3><p>${m.s}</p></div><div class="sec"><h3>${m.k==="s"?"Ideatori":"Regia"}</h3><p>${m.d}</p></div><div class="sec"><h3>Cast</h3><p>${m.a.join(", ")}</p></div>
- <div class="sec"><h3>Disponibile in abbonamento su:</h3><div class="chips">${pv.length?pv.map(p=>`<span class="chip">${p}</span>`).join(""):'<span class="note">Non in abbonamento su nessuno dei tuoi servizi.</span>'}</div><h3 style="margin-top:16px">Acquista o noleggia su:</h3><div class="chips">${bu.map(p=>`<span class="chip o">${p}</span>`).join("")}</div><p class="note">Disponibilità di esempio, non reale. Nell'app vera arriva da TMDB.</p></div><div style="height:40px"></div></div></div>`;
+ <div class="sec"><h3>Disponibile in abbonamento su:</h3><div class="chips">${pv.length?pv.map(p=>`<span class="chip">${p}</span>`).join(""):'<span class="note">Non in abbonamento su nessuno dei tuoi servizi.</span>'}</div><h3 style="margin-top:16px">Acquista o noleggia su:</h3><div class="chips">${bu.map(p=>`<span class="chip o">${p}</span>`).join("")}</div>${m.real?`<p class="attr" style="margin:12px 0 0">Dati e immagini: TMDB (questo prodotto usa le API di TMDB ma non è approvato né certificato da TMDB). Disponibilità: JustWatch.</p>`:`<p class="note">Disponibilità di esempio, non reale. Per i dati veri collega TMDB dal tuo profilo.</p>`}</div><div style="height:40px"></div></div></div>`;
 }
 function toast(t){document.querySelectorAll(".toast").forEach(e=>e.remove());const e=document.createElement("div");e.className="toast";e.textContent=t;app.appendChild(e);setTimeout(()=>e.remove(),2200)}
 const tog=(a,id)=>{const i=S[a].indexOf(id);i>-1?S[a].splice(i,1):S[a].push(id)};
@@ -386,6 +484,13 @@ app.addEventListener("click",e=>{
  else if(a==="country"){tog("countries",d.c)}
  else if(a==="actor"){tog("actors",d.n)}
  else if(a==="tab"){S.tab=d.k}
+ else if(a==="map"){S.step="map"}
+ else if(a==="map-back"){S.step="main";S.tab="swipe"}
+ else if(a==="settings"){S.step="tmdb"}
+ else if(a==="tm-back"){S.step="main"}
+ else if(a==="tmsave"){const v=($("#tmk")?.value||"").trim();if(v.length>=20){try{localStorage.setItem("mr_tmdb",v);localStorage.removeItem("mr_tmc")}catch(e){}tmEnrich(true)}else toast("Incolla la chiave completa")}
+ else if(a==="tmrm"){try{localStorage.removeItem("mr_tmdb");localStorage.removeItem("mr_tmc")}catch(e){}M.forEach(m=>{["img","bd","prov","buy","real"].forEach(k=>delete m[k])});TS.state="off";toast("Chiave rimossa: torno ai titoli di esempio")}
+ else if(a==="tmre"){try{localStorage.removeItem("mr_tmc")}catch(e){}tmEnrich(true)}
  else if(a==="swl"||a==="swd"||a==="sww"||a==="sws"){swipeAct({swl:"l",swd:"d",sww:"w",sws:"s"}[a])}
  else if(a==="lib")S.lib=d.k;
  else if(a==="open"){S.detail=+d.id;S.step="detail"}
@@ -398,7 +503,7 @@ app.addEventListener("click",e=>{
  render();
 });
 app.addEventListener("input",e=>{if(e.target.id==="keep"){S.keep=+e.target.value;const c=costs();$("#kk").textContent=c.k;$("#rv").textContent=eur(c.rot);$("#sl").innerHTML=c.save>0?`Risparmi circa <b style="color:#fff">${eur(c.save*12)}</b> all'anno`:"Con queste scelte non c'è margine di risparmio";save();return}if(e.target.id==="q"){S.q=e.target.value;const p=e.target.selectionStart;render();const q=$("#q");q.focus();q.setSelectionRange(p,p)}});
-function boot(d){if(d&&d.step)S=Object.assign(S,d);else{try{const l=JSON.parse(localStorage.getItem("mr1")||"null");if(l&&l.step)S=Object.assign(S,l)}catch(e){}}if(S.step==="splash"){}render()}
+function boot(d){if(d&&d.step)S=Object.assign(S,d);else{try{const l=JSON.parse(localStorage.getItem("mr1")||"null");if(l&&l.step)S=Object.assign(S,l)}catch(e){}}if(S.step==="splash"){}render();if(tmKey())tmEnrich()}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
