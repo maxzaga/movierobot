@@ -164,6 +164,24 @@ p.cap{font-size:15px;line-height:1.4;text-align:center;margin:0 28px 14px;color:
 .seg button{flex:1;border:1.5px solid #fff;border-radius:20px;padding:8px 0;font-size:12px;font-weight:600}
 .seg button.on{background:#fff;color:#0F111D}
 .demo{margin:10px 16px 0;font-size:10px;color:var(--label);text-align:center}
+
+.swv{flex:1;display:flex;flex-direction:column;min-height:0;padding:6px 16px 10px}
+.deck{position:relative;flex:1;min-height:0;margin:6px 0 12px}
+.sc{position:absolute;inset:0;border-radius:22px;overflow:hidden;background:#151827;border:1px solid var(--line);touch-action:none;user-select:none;will-change:transform}
+.sc.nx{transform:scale(.94) translateY(14px);opacity:.7;pointer-events:none}
+.sc .hr{position:absolute;inset:0}
+.sc .ft{position:absolute;left:0;right:0;bottom:0;padding:70px 18px 18px;background:linear-gradient(transparent,rgba(8,9,16,.94) 45%)}
+.sc h2{font-size:24px;line-height:1.1;margin:0 0 6px}
+.sc .mt{font-size:13px;color:#d6d7e2;display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.sc p{font-size:13px;line-height:1.35;color:#c4c5d2;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.stp{position:absolute;top:22px;padding:6px 12px;border:3px solid;border-radius:10px;font-weight:800;letter-spacing:1px;font-size:20px;opacity:0;transform:rotate(-8deg)}
+.stp.l{left:18px;color:#3be0a8}.stp.d{right:18px;color:#ff5468;transform:rotate(8deg)}.stp.w{left:50%;margin-left:-62px;top:70px;color:#edca30}
+.swb{display:flex;justify-content:center;gap:14px;align-items:center}
+.swb button{width:58px;height:58px;border-radius:50%;border:2px solid var(--line);background:#151827;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;flex-direction:column;gap:2px}
+.swb button svg{width:24px;height:24px}
+.swb .sk{width:44px;height:44px;color:#9B96AB}
+.swb .lk{border-color:#3be0a8;color:#3be0a8}.swb .ds{border-color:#ff5468;color:#ff5468}.swb .wlb{border-color:#edca30;color:#edca30}
+.swn{text-align:center;font-size:11px;color:var(--label);margin-top:8px}
 </style>
 
 <script>
@@ -239,7 +257,7 @@ UK:'<rect width="64" height="42" fill="#012169"/><path d="M0 0l64 42M64 0L0 42" 
 };
 const flag=c=>`<svg viewBox="0 0 64 42" preserveAspectRatio="none">${FL[c]}</svg>`;
 
-let S={step:"splash",subs:{},fix:{},keep:2,tab:"feed",kind:"both",genres:[],y0:1960,y1:2022,countries:[],actors:[],like:[],dis:[],wl:[],seen:[],detail:null,q:"",lib:"like"};
+let S={step:"splash",subs:{},fix:{},keep:2,tab:"swipe",sk:[],kind:"both",genres:[],y0:1960,y1:2022,countries:[],actors:[],like:[],dis:[],wl:[],seen:[],detail:null,q:"",lib:"like"};
 const $=s=>document.querySelector(s),app=$("#app");
 const save=()=>{try{localStorage.setItem("mr1",JSON.stringify(S))}catch(e){}window.claude?.hot?.snapshot?.(()=>S)};
 const poster=(m,cls="")=>{const mark=S.like.includes(m.id)?"👍":S.wl.includes(m.id)?"➕":"";
@@ -268,6 +286,22 @@ function savingsScreen(){
  if(!c.n)return `<div class="screen"><div class="scroll"><h1 class="t">Nessun abbonamento?</h1><p class="cap">Perfetto: nessuno spreco. Ti aiuto a scegliere cosa guardare e, se in futuro ne attivi uno, ti dico quando conviene.</p></div>${nav("go-subs","go-kind")}</div>`;
  return `<div class="screen"><div class="scroll"><h1 class="t">Quanto puoi risparmiare</h1><p class="cap">Se tieni attive solo alcune piattaforme alla volta e ruoti le altre.</p><div class="big"><div class="box"><div class="l">Oggi spendi</div><div class="v">${eur(c.tot)} <small style="font-size:13px;font-weight:500">al mese</small></div></div>${c.nr>1?`<div class="kp"><span>Ruotano insieme: <b id="kk">${c.k}</b> su ${c.nr}</span><input type="range" id="keep" min="1" max="${c.nr}" value="${c.k}" aria-label="Piattaforme attive insieme"></div>`:""}<div class="box g"><div class="l">Ruotando spenderesti circa</div><div class="v"><span id="rv">${eur(c.rot)}</span> <small style="font-size:13px;font-weight:500">al mese</small></div><div class="l" id="sl" style="margin-top:8px">${c.save>0?`Risparmi circa <b style="color:#fff">${eur(c.save*12)}</b> all'anno`:"Con queste scelte non c'è margine di risparmio"}</div></div></div><p class="mini" style="margin-top:10px">${c.fixed?`Gli abbonamenti che tieni sempre (${c.fixed}) restano nel conto e non li ruoto. `:""}È una stima: presume di guardare una o due piattaforme per volta e di riattivare le altre quando c'è un titolo che ti interessa. Più avanti ti dirò io quando conviene attivarne una, in base ai tuoi gusti.</p></div>${nav("go-subs","go-kind")}</div>`}
 
+function swipeAct(k){const el=$("#sc");if(!el||el.dataset.busy)return;el.dataset.busy=1;const id=+el.dataset.id;
+ const to={l:[520,-30,16],d:[-520,-30,-16],w:[0,-620,0],s:[0,60,0]}[k];
+ el.style.transition="transform .28s ease-in, opacity .28s";el.style.transform=`translate(${to[0]}px,${to[1]}px) rotate(${to[2]}deg)`;el.style.opacity=0;
+ setTimeout(()=>{const rm=(a)=>{const i=S[a].indexOf(id);if(i>-1)S[a].splice(i,1)};
+  if(k==="l"){rm("dis");if(!S.like.includes(id))S.like.push(id)}else if(k==="d"){rm("like");if(!S.dis.includes(id))S.dis.push(id)}else if(k==="w"){if(!S.wl.includes(id))S.wl.push(id)}else{S.sk.push(id)}
+  render()},270)}
+function bindSwipe(){const el=$("#sc");if(!el)return;let x0=0,y0=0,dx=0,dy=0,on=false,moved=false;
+ const st=(c)=>el.querySelector(c);
+ el.addEventListener("pointerdown",e=>{on=true;moved=false;x0=e.clientX;y0=e.clientY;el.setPointerCapture(e.pointerId);el.style.transition="none"});
+ el.addEventListener("pointermove",e=>{if(!on)return;dx=e.clientX-x0;dy=e.clientY-y0;if(Math.abs(dx)+Math.abs(dy)>6)moved=true;el.style.transform=`translate(${dx}px,${dy}px) rotate(${dx/18}deg)`;
+  st(".stp.l").style.opacity=Math.min(1,Math.max(0,dx/90));st(".stp.d").style.opacity=Math.min(1,Math.max(0,-dx/90));st(".stp.w").style.opacity=Math.min(1,Math.max(0,-dy/90))*(Math.abs(dy)>Math.abs(dx)?1:0)});
+ const end=()=>{if(!on)return;on=false;
+  if(!moved){S.detail=+el.dataset.id;S.step="detail";render();return}
+  if(dx>110)return swipeAct("l");if(dx<-110)return swipeAct("d");if(dy<-110&&Math.abs(dy)>Math.abs(dx))return swipeAct("w");
+  el.style.transition="transform .2s";el.style.transform="";dx=dy=0;el.querySelectorAll(".stp").forEach(s=>s.style.opacity=0)};
+ el.addEventListener("pointerup",end);el.addEventListener("pointercancel",end)}
 function render(){
  let h="";
  if(S.step==="splash")h=`<div class="screen splash" data-act="start"><div class="bot"><i class="sp a"></i><i class="sp b"></i><i class="sp c"></i><i class="sp d"></i><img src="${LOGO}" alt="MovieroboT"></div><div class="name">Moviero<b>bo</b>T</div><div class="say"><p>Ciao, sono MovieroboT.</p><p>Ti aiuto a spendere meno e a trovare cosa guardare.</p><p>Non vendo niente: sto dalla tua parte.</p></div><div class="hint">Tocca per iniziare</div></div>`;
@@ -283,6 +317,7 @@ function render(){
  after();save();
 }
 function after(){
+ if(S.step==="main"&&S.tab==="swipe")bindSwipe();
  if(S.step==="genres")packBubbles();
  if(S.step==="years"){const r0=$("#r0"),r1=$("#r1");const upd=()=>{let a=+r0.value,b=+r1.value;if(a>b-1){if(document.activeElement===r0){a=b-1;r0.value=a}else{b=a+1;r1.value=b}}S.y0=a;S.y1=b;$("#yl").textContent=`Dal ${a} al ${b}`;const f=$("#fi");f.style.left=((a-1920)/106*100)+"%";f.style.right=(100-(b-1920)/106*100)+"%";};upd();r0.oninput=r1.oninput=()=>{upd();save()};}
 }
@@ -296,9 +331,15 @@ function packBubbles(){
  box.innerHTML=pl.map((p,i)=>{const r=p.r*k,left=W/2+(p.x-cx)*k-r,top=20+(p.y-cy)*k+(y1-y0)*k/2-r;return `<button class="${S.genres.includes(p.n)?"on":""}" data-act="genre" data-n="${p.n}" style="left:${left}px;top:${top}px;width:${2*r}px;height:${2*r}px;font-size:${Math.max(8.5,Math.min(15,r/3.9,(2*r-12)/(p.n.length*.64)))}px;animation-delay:${-(i*.7)}s">${p.n}</button>`}).join("");
 }
 function main(){
- const tabs=[["feed","Feed",ic.feed],["social","Social",ic.social],["ai","AI",ic.ai],["search","Cerca",ic.search],["lib","Cineteca",ic.film]];
+ const tabs=[["swipe","Scopri",ic.social],["feed","Feed",ic.feed],["ai","AI",ic.ai],["search","Cerca",ic.search],["lib","Cineteca",ic.film]];
  let body="";
- if(S.tab==="feed"){
+ if(S.tab==="swipe"){
+  const done=m=>S.like.includes(m.id)||S.dis.includes(m.id)||S.wl.includes(m.id);
+  let q=[...M].filter(m=>(S.kind==="both"||m.k===S.kind)&&!done(m)).sort((a,b)=>score(b)-score(a));
+  const fresh=q.filter(m=>!S.sk.includes(m.id));if(fresh.length)q=fresh;
+  const card=(m,cls)=>`<div class="sc ${cls}" ${cls?"":'id="sc"'} data-id="${m.id}"><div class="hr" style="background:radial-gradient(circle at 70% 25%,hsl(${m.h},62%,46%),transparent 55%),linear-gradient(160deg,hsl(${m.h},52%,30%),hsl(${(m.h+60)%360},50%,8%))"></div>${cls?"":'<div class="stp l">MI PIACE</div><div class="stp d">NO</div><div class="stp w">WATCHLIST</div>'}<div class="ft"><h2>${m.t}</h2><div class="mt"><span><span class="star">★</span> <b>${m.r.toFixed(1)}</b></span><span>${fmt(m)}</span><span>${m.y}</span><span>${m.g.slice(0,2).join(", ")}</span></div><p>${m.s}</p></div></div>`;
+  body=q.length?`<div class="fh"><b>Scopri</b><span class="me">${ic.user}</span></div><div class="swv"><div class="deck">${q[1]?card(q[1],"nx"):""}${card(q[0],"")}</div><div class="swb"><button class="ds" data-act="swd" aria-label="Non mi piace">${ic.down}</button><button class="sk" data-act="sws" aria-label="Salta">↻</button><button class="wlb" data-act="sww" aria-label="Watchlist">${ic.wl}</button><button class="lk" data-act="swl" aria-label="Mi piace">${ic.up}</button></div><div class="swn">Trascina: destra mi piace · sinistra no · su watchlist · tocca per i dettagli</div></div>`:`<div class="fh"><b>Scopri</b></div><div class="scroll"><div class="empty" style="padding-top:90px"><img src="${LOGO}" alt=""><br>Hai visto tutto per ora. Guarda la tua Cineteca.</div></div>`;
+ }else if(S.tab==="feed"){
   const mk=a=>a.map(m=>poster(m)).join("");
   const pers=[...M].filter(m=>(S.kind==="both"||m.k===S.kind)).sort((a,b)=>score(b)-score(a)).slice(0,10);
   const f=[...M].filter(m=>m.k==="f").sort((a,b)=>b.r-a.r).slice(0,10),s=[...M].filter(m=>m.k==="s").sort((a,b)=>b.r-a.r),pop=[...M].filter(m=>m.k==="f").sort((a,b)=>b.y-a.y).slice(0,10);
@@ -340,11 +381,12 @@ app.addEventListener("click",e=>{
  else if(a==="go-genres")S.step="genres";
  else if(a==="go-years")S.step="years";
  else if(a==="go-actors")S.step="actors";
- else if(a==="go-feed"){S.step="main";S.tab="feed"}
+ else if(a==="go-feed"){S.step="main";S.tab="swipe"}
  else if(a==="genre"){tog("genres",d.n);b.classList.toggle("on");save();return}
  else if(a==="country"){tog("countries",d.c)}
  else if(a==="actor"){tog("actors",d.n)}
  else if(a==="tab"){S.tab=d.k}
+ else if(a==="swl"||a==="swd"||a==="sww"||a==="sws"){swipeAct({swl:"l",swd:"d",sww:"w",sws:"s"}[a])}
  else if(a==="lib")S.lib=d.k;
  else if(a==="open"){S.detail=+d.id;S.step="detail"}
  else if(a==="close"){S.step="main"}
