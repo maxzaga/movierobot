@@ -26,6 +26,34 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 h1.t{font-size:26px;font-weight:700;text-align:center;margin:30px 16px 8px}
 p.cap{font-size:15px;line-height:1.4;text-align:center;margin:0 28px 14px;color:#fff}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.splash{overflow:hidden}
+.splash .bot{position:relative;width:190px;height:190px;display:grid;place-items:center;animation:fl 3.6s ease-in-out infinite}
+.splash .bot::before{content:"";position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle,rgba(252,33,33,.28),rgba(252,33,33,0) 68%);animation:gl 2.4s ease-in-out infinite}
+.splash .bot img{position:relative;width:150px}
+.sp{position:absolute;width:16px;height:16px;opacity:0;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:tw 2.8s ease-in-out infinite}
+.sp.a{left:6px;top:20px;animation-delay:.2s}.sp.b{right:2px;top:46px;width:12px;height:12px;animation-delay:1s}.sp.c{left:26px;bottom:8px;width:11px;height:11px;animation-delay:1.7s}.sp.d{right:20px;bottom:18px;animation-delay:.6s}
+.splash .say{text-align:center;padding:0 34px;display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.splash .say p{margin:0;opacity:0;transform:translateY(8px);animation:up .8s ease forwards;font-size:15px;color:#d9d6e6;line-height:1.4}
+.splash .say p:nth-child(1){animation-delay:.9s;font-weight:700;font-size:17px;color:#fff}.splash .say p:nth-child(2){animation-delay:1.9s}.splash .say p:nth-child(3){animation-delay:2.9s}
+.splash .hint{opacity:0;animation:up .8s ease 3.9s forwards}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+@keyframes gl{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.3) rotate(0)}45%{opacity:1;transform:scale(1) rotate(25deg)}}
+@keyframes up{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.splash .bot,.splash .bot::before,.sp{animation:none}.sp{opacity:.8}.splash .say p,.splash .hint{animation:none;opacity:1;transform:none}}
+.sv{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:6px 20px 18px}
+.svc{border:2px solid rgba(255,255,255,.35);border-radius:16px;padding:14px 12px;text-align:left;display:flex;flex-direction:column;gap:3px;min-height:64px}
+.svc b{font-size:15px;font-weight:700}.svc small{font-size:11px;color:var(--label)}
+.svc.on{background:#fff;color:#0F111D;border-color:#fff}.svc.on small{color:#555}
+.plans{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin:-2px 0 6px}
+.pl{border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 12px;font-size:12px;font-weight:600}
+.pl.on{background:var(--red);border-color:var(--red)}
+.big{padding:10px 24px 0;display:flex;flex-direction:column;gap:14px}
+.box{border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;background:rgba(255,255,255,.04)}
+.box .l{font-size:12px;color:var(--label)}.box .v{font-size:30px;font-weight:700;margin-top:2px}.box.g{border-color:var(--red)}.box.g .v{color:#fff}
+.kp{display:flex;align-items:center;gap:14px;font-size:14px}.kp input{flex:1;accent-color:#FC2121}
+.mini{font-size:11px;color:var(--label);line-height:1.45;padding:2px 24px 10px}
 </style>
 </head>
 <body>
@@ -211,7 +239,7 @@ UK:'<rect width="64" height="42" fill="#012169"/><path d="M0 0l64 42M64 0L0 42" 
 };
 const flag=c=>`<svg viewBox="0 0 64 42" preserveAspectRatio="none">${FL[c]}</svg>`;
 
-let S={step:"splash",tab:"feed",kind:"both",genres:[],y0:1960,y1:2022,countries:[],actors:[],like:[],dis:[],wl:[],seen:[],detail:null,q:"",lib:"like"};
+let S={step:"splash",subs:{},keep:2,tab:"feed",kind:"both",genres:[],y0:1960,y1:2022,countries:[],actors:[],like:[],dis:[],wl:[],seen:[],detail:null,q:"",lib:"like"};
 const $=s=>document.querySelector(s),app=$("#app");
 const save=()=>{try{localStorage.setItem("mr1",JSON.stringify(S))}catch(e){}window.claude?.hot?.snapshot?.(()=>S)};
 const poster=(m,cls="")=>{const mark=S.like.includes(m.id)?"👍":S.wl.includes(m.id)?"➕":"";
@@ -222,10 +250,28 @@ function score(m){let p=0;m.g.forEach(g=>{if(S.genres.includes(g))p+=2});if(m.c.
 const nav=(back,next,i)=>`<div class="obnav"><button class="circ" data-act="${back}" aria-label="Indietro">${ic.prev}</button><button class="circ next" data-act="${next}" aria-label="Avanti">${ic.next}</button></div>`;
 const dots=n=>`<div class="steps">${[0,1,2,3].map(i=>`<i class="${i===n?"on":""}"></i>`).join("")}</div>`;
 
+
+let P=null;fetch("prices.json").then(r=>r.json()).then(j=>{P=j;if(S.step==="subs"||S.step==="savings")render()}).catch(()=>{});
+const eur=n=>n.toLocaleString("it-IT",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
+function planOf(sv,id){return sv.plans.find(x=>x.id===id)||sv.plans[0]}
+function costs(){const ids=Object.keys(S.subs).filter(i=>P&&P.services.some(s=>s.id===i));const tot=ids.reduce((a,i)=>{const sv=P.services.find(s=>s.id===i);return a+planOf(sv,S.subs[i]).monthly},0);const n=ids.length,k=Math.min(S.keep,Math.max(n,1));const rot=n?tot*Math.min(k,n)/n:0;return{ids,n,tot,rot,save:tot-rot,k:Math.min(k,n)}}
+function subsScreen(){
+ if(!P)return `<div class="screen"><div class="scroll"><h1 class="t">Che abbonamenti hai?</h1><p class="cap">Sto caricando i prezzi aggiornati...</p></div>${nav("restart","go-savings")}</div>`;
+ const cards=P.services.map(sv=>{const on=S.subs[sv.id]!==undefined,pl=planOf(sv,S.subs[sv.id]);
+  let x=`<button class="svc ${on?"on":""}" data-act="sub" data-s="${sv.id}"><b>${sv.name}</b><small>${on?`${pl.name}: ${eur(pl.monthly)}/mese`:`da ${eur(Math.min(...sv.plans.map(p=>p.monthly)))}/mese`}</small></button>`;
+  return x+(on&&sv.plans.length>1?`<div class="plans">${sv.plans.map(p=>`<button class="pl ${p.id===pl.id?"on":""}" data-act="plan" data-s="${sv.id}" data-p="${p.id}">${p.name} · ${eur(p.monthly)}</button>`).join("")}</div>`:"")}).join("");
+ return `<div class="screen"><div class="scroll"><h1 class="t">Che abbonamenti hai adesso?</h1><p class="cap">Tocca quelli che paghi. I prezzi li ho già io, aggiornati al ${new Date(P.updated).toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"})}.</p><div class="sv">${cards}</div><p class="mini">Prezzi di listino in Italia, raccolti da siti ufficiali e stampa. Le promo cambiano spesso: dove un prezzo è meno certo lo segno nei dati.</p></div>${nav("restart","go-savings")}</div>`}
+function savingsScreen(){
+ const c=costs();
+ if(!c.n)return `<div class="screen"><div class="scroll"><h1 class="t">Nessun abbonamento?</h1><p class="cap">Perfetto: nessuno spreco. Ti aiuto a scegliere cosa guardare e, se in futuro ne attivi uno, ti dico quando conviene.</p></div>${nav("go-subs","go-kind")}</div>`;
+ return `<div class="screen"><div class="scroll"><h1 class="t">Quanto puoi risparmiare</h1><p class="cap">Se tieni attive solo alcune piattaforme alla volta e ruoti le altre.</p><div class="big"><div class="box"><div class="l">Oggi spendi</div><div class="v">${eur(c.tot)} <small style="font-size:13px;font-weight:500">al mese</small></div></div>${c.n>1?`<div class="kp"><span>Attive insieme: <b id="kk">${c.k}</b></span><input type="range" id="keep" min="1" max="${c.n}" value="${c.k}" aria-label="Piattaforme attive insieme"></div>`:""}<div class="box g"><div class="l">Ruotando spenderesti circa</div><div class="v"><span id="rv">${eur(c.rot)}</span> <small style="font-size:13px;font-weight:500">al mese</small></div><div class="l" id="sl" style="margin-top:8px">${c.save>0?`Risparmi circa <b style="color:#fff">${eur(c.save*12)}</b> all'anno`:"Con queste scelte non c'è margine di risparmio"}</div></div></div><p class="mini" style="margin-top:10px">È una stima: presume di guardare una o due piattaforme per volta e di riattivare le altre quando c'è un titolo che ti interessa. Più avanti ti dirò io quando conviene attivarne una, in base ai tuoi gusti.</p></div>${nav("go-subs","go-kind")}</div>`}
+
 function render(){
  let h="";
- if(S.step==="splash")h=`<div class="screen splash" data-act="start"><img src="${LOGO}" alt="MovieroboT"><div class="name">Moviero<b>bo</b>T</div><div class="hint">Tocca per iniziare</div></div>`;
- else if(S.step==="kind")h=`<div class="screen"><div class="scroll"><h1 class="t">Cosa ami guardare?</h1><p class="cap">Scegli da dove cominciamo a istruire il tuo MovieroboT.</p>${dots(0)}<div class="choices">${[["f","Film","Il grande schermo"],["s","Serie TV","Da maratona"],["both","Entrambi","Non scegliere, mi piace tutto"]].map(([k,t,s])=>`<button class="choice ${S.kind===k?"on":""}" data-act="kind" data-k="${k}"><span>${t}<small>${s}</small></span>${S.kind===k?ic.chk.replace(/#fff/g,"#0F111D"):""}</button>`).join("")}</div></div>${nav("restart","go-genres")}</div>`;
+ if(S.step==="splash")h=`<div class="screen splash" data-act="start"><div class="bot"><i class="sp a"></i><i class="sp b"></i><i class="sp c"></i><i class="sp d"></i><img src="${LOGO}" alt="MovieroboT"></div><div class="name">Moviero<b>bo</b>T</div><div class="say"><p>Ciao, sono MovieroboT.</p><p>Ti aiuto a spendere meno e a trovare cosa guardare.</p><p>Non vendo niente: sto dalla tua parte.</p></div><div class="hint">Tocca per iniziare</div></div>`;
+ else if(S.step==="subs")h=subsScreen();
+ else if(S.step==="savings")h=savingsScreen();
+ else if(S.step==="kind")h=`<div class="screen"><div class="scroll"><h1 class="t">Cosa ami guardare?</h1><p class="cap">Scegli da dove cominciamo a istruire il tuo MovieroboT.</p>${dots(0)}<div class="choices">${[["f","Film","Il grande schermo"],["s","Serie TV","Da maratona"],["both","Entrambi","Non scegliere, mi piace tutto"]].map(([k,t,s])=>`<button class="choice ${S.kind===k?"on":""}" data-act="kind" data-k="${k}"><span>${t}<small>${s}</small></span>${S.kind===k?ic.chk.replace(/#fff/g,"#0F111D"):""}</button>`).join("")}</div></div>${nav("go-subs","go-genres")}</div>`;
  else if(S.step==="genres")h=`<div class="screen"><h1 class="t" style="margin-bottom:6px">Generi</h1><p class="cap">Cominciamo ad istruire il nostro Film Robot.</p>${dots(1)}<div class="scroll" id="bsc"><div class="bub" id="bub"></div></div>${nav("go-kind","go-years")}</div>`;
  else if(S.step==="years")h=`<div class="screen"><div class="scroll"><h1 class="t">Anni</h1><p class="cap">Seleziona l'intervallo temporale di uscita dei tuoi film preferiti</p>${dots(2)}<div class="range"><div class="tr"></div><div class="fi" id="fi"></div><input type="range" id="r0" min="1920" max="2026" value="${S.y0}" aria-label="Anno iniziale"><input type="range" id="r1" min="1920" max="2026" value="${S.y1}" aria-label="Anno finale"></div><div class="yl" id="yl"></div><h1 class="t" style="margin-top:6px">Nazioni</h1><p class="cap">Seleziona il paese di produzione dei tuoi film preferiti</p><div class="flags">${COUNTRIES.map(([c,n])=>`<button class="flag ${S.countries.includes(c)?"on":""}" data-act="country" data-c="${c}">${flag(c)}<span>${n}</span></button>`).join("")}</div></div>${nav("go-genres","go-actors")}</div>`;
  else if(S.step==="actors")h=`<div class="screen"><div class="scroll"><h1 class="t">Attori preferiti</h1><p class="cap">Se vuoi puoi selezionare i tuoi attori preferiti.</p>${dots(3)}<div class="actors">${ACTORS.map(n=>{const i=n.split(" ").map(w=>w[0]).slice(0,2).join(""),hu=[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%360;return `<button class="actor ${S.actors.includes(n)?"on":""}" data-act="actor" data-n="${n}"><span class="face" style="background:linear-gradient(150deg,hsl(${hu},35%,38%),hsl(${hu},40%,16%))">${i}<span class="ck">${ic.chk}</span></span>${n}</button>`}).join("")}</div></div>${nav("go-years","go-feed")}</div>`;
@@ -280,7 +326,12 @@ function toast(t){document.querySelectorAll(".toast").forEach(e=>e.remove());con
 const tog=(a,id)=>{const i=S[a].indexOf(id);i>-1?S[a].splice(i,1):S[a].push(id)};
 app.addEventListener("click",e=>{
  const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act,d=b.dataset;
- if(a==="start"||a==="restart")S.step="kind";
+ if(a==="start")S.step="subs";
+ else if(a==="restart")S.step="splash";
+ else if(a==="go-subs")S.step="subs";
+ else if(a==="go-savings"){S.step=Object.keys(S.subs).length?"savings":"kind"}
+ else if(a==="sub"){if(S.subs[d.s]!==undefined)delete S.subs[d.s];else S.subs[d.s]=P.services.find(s=>s.id===d.s).plans[0].id}
+ else if(a==="plan"){S.subs[d.s]=d.p}
  else if(a==="kind")S.kind=d.k;
  else if(a==="go-kind")S.step="kind";
  else if(a==="go-genres")S.step="genres";
@@ -301,7 +352,7 @@ app.addEventListener("click",e=>{
  else return;
  render();
 });
-app.addEventListener("input",e=>{if(e.target.id==="q"){S.q=e.target.value;const p=e.target.selectionStart;render();const q=$("#q");q.focus();q.setSelectionRange(p,p)}});
+app.addEventListener("input",e=>{if(e.target.id==="keep"){S.keep=+e.target.value;const c=costs();$("#kk").textContent=c.k;$("#rv").textContent=eur(c.rot);$("#sl").innerHTML=c.save>0?`Risparmi circa <b style="color:#fff">${eur(c.save*12)}</b> all'anno`:"Con queste scelte non c'è margine di risparmio";save();return}if(e.target.id==="q"){S.q=e.target.value;const p=e.target.selectionStart;render();const q=$("#q");q.focus();q.setSelectionRange(p,p)}});
 function boot(d){if(d&&d.step)S=Object.assign(S,d);else{try{const l=JSON.parse(localStorage.getItem("mr1")||"null");if(l&&l.step)S=Object.assign(S,l)}catch(e){}}if(S.step==="splash"){}render()}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 </script>

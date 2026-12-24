@@ -1,0 +1,180 @@
+{
+ "updated": "2026-12-24",
+ "currency": "EUR",
+ "market": "IT",
+ "note": "Prezzi di listino mensili in Italia. Le promozioni non sono incluse. confidence: alta = pagina ufficiale letta; media = stampa recente o prezzo non riverificato di recente; bassa = fonti discordanti.",
+ "services": [
+  {
+   "id": "netflix",
+   "name": "Netflix",
+   "source": "https://help.netflix.com/it-IT/node/24926/it",
+   "confidence": "alta",
+   "plans": [
+    {
+     "id": "ads",
+     "name": "Standard con pubblicità",
+     "monthly": 7.99,
+     "ads": true
+    },
+    {
+     "id": "std",
+     "name": "Standard",
+     "monthly": 14.99,
+     "ads": false
+    },
+    {
+     "id": "prem",
+     "name": "Premium",
+     "monthly": 21.99,
+     "ads": false
+    }
+   ]
+  },
+  {
+   "id": "disney",
+   "name": "Disney+",
+   "source": "https://www.disneyplus.com/it-it",
+   "confidence": "alta",
+   "plans": [
+    {
+     "id": "ads",
+     "name": "Standard con pubblicità",
+     "monthly": 6.99,
+     "ads": true
+    },
+    {
+     "id": "std",
+     "name": "Standard",
+     "monthly": 10.99,
+     "ads": false
+    },
+    {
+     "id": "prem",
+     "name": "Premium",
+     "monthly": 15.99,
+     "ads": false
+    }
+   ]
+  },
+  {
+   "id": "prime",
+   "name": "Prime Video",
+   "source": "https://www.spaziogames.it/amazon-prime-cosa-costo-iscrizione",
+   "confidence": "media",
+   "plans": [
+    {
+     "id": "ads",
+     "name": "Con pubblicità",
+     "monthly": 4.99,
+     "ads": true,
+     "note": "Prime mensile; annuale 49,90 € (4,16 €/mese)"
+    },
+    {
+     "id": "noads",
+     "name": "Senza pubblicità",
+     "monthly": 6.98,
+     "ads": false,
+     "note": "Prime mensile + 1,99 €"
+    }
+   ]
+  },
+  {
+   "id": "paramount",
+   "name": "Paramount+",
+   "source": "https://www.soluzionecomputer.it/paramount-plus/",
+   "confidence": "media",
+   "plans": [
+    {
+     "id": "std",
+     "name": "Standard",
+     "monthly": 7.99,
+     "ads": false,
+     "note": "annuale 79,90 €"
+    },
+    {
+     "id": "prem",
+     "name": "Premium",
+     "monthly": 12.99,
+     "ads": false
+    }
+   ]
+  },
+  {
+   "id": "now",
+   "name": "NOW",
+   "source": "https://www.facile.it/pay-tv/news/offerte-now-tv-maggio-2026.html",
+   "confidence": "bassa",
+   "plans": [
+    {
+     "id": "ce12",
+     "name": "Cinema + Intrattenimento (12 mesi)",
+     "monthly": 7.99,
+     "ads": false,
+     "note": "con vincolo 12 mesi; fonti discordanti"
+    },
+    {
+     "id": "ce",
+     "name": "Cinema + Intrattenimento (senza vincolo)",
+     "monthly": 11.99,
+     "ads": false,
+     "note": "fonti discordanti"
+    }
+   ]
+  },
+  {
+   "id": "apple",
+   "name": "Apple TV",
+   "source": "https://www.apple.com/it/tv-pr/about/",
+   "confidence": "media",
+   "plans": [
+    {
+     "id": "std",
+     "name": "Apple TV",
+     "monthly": 9.99,
+     "ads": false
+    }
+   ]
+  },
+  {
+   "id": "infinity",
+   "name": "Infinity+",
+   "source": "https://www.aranzulla.it/come-attivare-infinity-1040051.html",
+   "confidence": "media",
+   "plans": [
+    {
+     "id": "std",
+     "name": "Infinity+",
+     "monthly": 7.99,
+     "ads": false,
+     "note": "annuale 69 €"
+    }
+   ]
+  },
+  {
+   "id": "hbo",
+   "name": "HBO Max",
+   "source": "https://www.smartworld.it/news/hbo-max-in-italia-quando-esce-quanto-costa.html",
+   "confidence": "media",
+   "plans": [
+    {
+     "id": "ads",
+     "name": "Base con pubblicità",
+     "monthly": 5.99,
+     "ads": true
+    },
+    {
+     "id": "std",
+     "name": "Standard",
+     "monthly": 11.99,
+     "ads": false
+    },
+    {
+     "id": "prem",
+     "name": "Premium",
+     "monthly": 16.99,
+     "ads": false
+    }
+   ]
+  }
+ ]
+}
