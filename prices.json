@@ -76,7 +76,8 @@
      "ads": false,
      "note": "Prime mensile + 1,99 €"
     }
-   ]
+   ],
+   "note": "Sito Amazon non raggiungibile da qui; prezzi concordi in più fonti recenti (Selectra dic 2026, Fastweb, Spaziogames)"
   },
   {
    "id": "paramount",
@@ -102,24 +103,37 @@
   {
    "id": "now",
    "name": "NOW",
-   "source": "https://www.facile.it/pay-tv/news/offerte-now-tv-maggio-2026.html",
-   "confidence": "bassa",
+   "source": "https://www.nowtv.it/ (sezione \"Quanto costa NOW?\")",
+   "confidence": "alta",
    "plans": [
     {
+     "id": "ent12",
+     "name": "Entertainment (12 mesi)",
+     "monthly": 4.99,
+     "ads": false,
+     "note": "vincolo 12 mesi, poi a listino"
+    },
+    {
+     "id": "ent",
+     "name": "Entertainment (senza vincolo)",
+     "monthly": 8.99,
+     "ads": false
+    },
+    {
      "id": "ce12",
-     "name": "Cinema + Intrattenimento (12 mesi)",
+     "name": "Cinema + Entertainment (12 mesi)",
      "monthly": 7.99,
      "ads": false,
-     "note": "con vincolo 12 mesi; fonti discordanti"
+     "note": "vincolo 12 mesi, poi a listino"
     },
     {
      "id": "ce",
-     "name": "Cinema + Intrattenimento (senza vincolo)",
+     "name": "Cinema + Entertainment (senza vincolo)",
      "monthly": 11.99,
-     "ads": false,
-     "note": "fonti discordanti"
+     "ads": false
     }
-   ]
+   ],
+   "checked": "2026-12-24"
   },
   {
    "id": "apple",
