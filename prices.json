@@ -54,7 +54,9 @@
      "monthly": 15.99,
      "ads": false
     }
-   ]
+   ],
+   "checked": "2026-12-24",
+   "note": "Verificato sul sito ufficiale. Promo 6 mesi a 5,99/8,99/11,99 non incluse."
   },
   {
    "id": "prime",
@@ -77,7 +79,8 @@
      "note": "Prime mensile + 1,99 €"
     }
    ],
-   "note": "Sito Amazon non raggiungibile da qui; prezzi concordi in più fonti recenti (Selectra dic 2026, Fastweb, Spaziogames)"
+   "note": "Sito Amazon non raggiungibile da qui; prezzi concordi in più fonti recenti (Selectra dic 2026, Fastweb, Spaziogames)",
+   "bundle": true
   },
   {
    "id": "paramount",
@@ -98,7 +101,8 @@
      "monthly": 12.99,
      "ads": false
     }
-   ]
+   ],
+   "note": "Sito ufficiale: da 7,99 €/mese; Premium 12,99 € da fonti esterne"
   },
   {
    "id": "now",
@@ -167,13 +171,13 @@
   {
    "id": "hbo",
    "name": "HBO Max",
-   "source": "https://www.smartworld.it/news/hbo-max-in-italia-quando-esce-quanto-costa.html",
-   "confidence": "media",
+   "source": "https://www.hbomax.com/it/it",
+   "confidence": "alta",
    "plans": [
     {
      "id": "ads",
      "name": "Base con pubblicità",
-     "monthly": 5.99,
+     "monthly": 6.99,
      "ads": true
     },
     {
@@ -188,7 +192,8 @@
      "monthly": 16.99,
      "ads": false
     }
-   ]
+   ],
+   "checked": "2026-12-24"
   }
  ]
 }

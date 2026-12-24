@@ -239,7 +239,7 @@ UK:'<rect width="64" height="42" fill="#012169"/><path d="M0 0l64 42M64 0L0 42" 
 };
 const flag=c=>`<svg viewBox="0 0 64 42" preserveAspectRatio="none">${FL[c]}</svg>`;
 
-let S={step:"splash",subs:{},keep:2,tab:"feed",kind:"both",genres:[],y0:1960,y1:2022,countries:[],actors:[],like:[],dis:[],wl:[],seen:[],detail:null,q:"",lib:"like"};
+let S={step:"splash",subs:{},fix:{},keep:2,tab:"feed",kind:"both",genres:[],y0:1960,y1:2022,countries:[],actors:[],like:[],dis:[],wl:[],seen:[],detail:null,q:"",lib:"like"};
 const $=s=>document.querySelector(s),app=$("#app");
 const save=()=>{try{localStorage.setItem("mr1",JSON.stringify(S))}catch(e){}window.claude?.hot?.snapshot?.(()=>S)};
 const poster=(m,cls="")=>{const mark=S.like.includes(m.id)?"👍":S.wl.includes(m.id)?"➕":"";
@@ -254,17 +254,19 @@ const dots=n=>`<div class="steps">${[0,1,2,3].map(i=>`<i class="${i===n?"on":""}
 let P=null;fetch("prices.json").then(r=>r.json()).then(j=>{P=j;if(S.step==="subs"||S.step==="savings")render()}).catch(()=>{});
 const eur=n=>n.toLocaleString("it-IT",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
 function planOf(sv,id){return sv.plans.find(x=>x.id===id)||sv.plans[0]}
-function costs(){const ids=Object.keys(S.subs).filter(i=>P&&P.services.some(s=>s.id===i));const tot=ids.reduce((a,i)=>{const sv=P.services.find(s=>s.id===i);return a+planOf(sv,S.subs[i]).monthly},0);const n=ids.length,k=Math.min(S.keep,Math.max(n,1));const rot=n?tot*Math.min(k,n)/n:0;return{ids,n,tot,rot,save:tot-rot,k:Math.min(k,n)}}
+function isFix(sv){return S.fix[sv.id]===true}
+function costs(){const svs=Object.keys(S.subs).map(i=>P&&P.services.find(s=>s.id===i)).filter(Boolean);const pr=sv=>planOf(sv,S.subs[sv.id]).monthly;const tot=svs.reduce((a,sv)=>a+pr(sv),0);const fx=svs.filter(isFix),rt=svs.filter(sv=>!isFix(sv));const fixTot=fx.reduce((a,sv)=>a+pr(sv),0),rotTot=rt.reduce((a,sv)=>a+pr(sv),0);const nr=rt.length,k=nr?Math.min(Math.max(S.keep,1),nr):0;const rot=fixTot+(nr?rotTot*k/nr:0);return{n:svs.length,nr,tot,rot,save:tot-rot,k,fixed:fx.length}}
 function subsScreen(){
  if(!P)return `<div class="screen"><div class="scroll"><h1 class="t">Che abbonamenti hai?</h1><p class="cap">Sto caricando i prezzi aggiornati...</p></div>${nav("restart","go-savings")}</div>`;
  const cards=P.services.map(sv=>{const on=S.subs[sv.id]!==undefined,pl=planOf(sv,S.subs[sv.id]);
   let x=`<button class="svc ${on?"on":""}" data-act="sub" data-s="${sv.id}"><b>${sv.name}</b><small>${on?`${pl.name}: ${eur(pl.monthly)}/mese`:`da ${eur(Math.min(...sv.plans.map(p=>p.monthly)))}/mese`}</small></button>`;
+  if(on)x+=`<button class="pl ${isFix(sv)?"on":""}" data-act="fix" data-s="${sv.id}" style="margin:6px 0 2px">${isFix(sv)?"✓ ":""}${sv.bundle?"Lo uso anche per le spedizioni: non lo ruoto":"Ho l'annuale / lo tengo sempre"}</button>`;
   return x+(on&&sv.plans.length>1?`<div class="plans">${sv.plans.map(p=>`<button class="pl ${p.id===pl.id?"on":""}" data-act="plan" data-s="${sv.id}" data-p="${p.id}">${p.name} · ${eur(p.monthly)}</button>`).join("")}</div>`:"")}).join("");
  return `<div class="screen"><div class="scroll"><h1 class="t">Che abbonamenti hai adesso?</h1><p class="cap">Tocca quelli che paghi. I prezzi li ho già io, aggiornati al ${new Date(P.updated).toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"})}.</p><div class="sv">${cards}</div><p class="mini">Prezzi di listino in Italia, raccolti da siti ufficiali e stampa. Le promo cambiano spesso: dove un prezzo è meno certo lo segno nei dati.</p></div>${nav("restart","go-savings")}</div>`}
 function savingsScreen(){
  const c=costs();
  if(!c.n)return `<div class="screen"><div class="scroll"><h1 class="t">Nessun abbonamento?</h1><p class="cap">Perfetto: nessuno spreco. Ti aiuto a scegliere cosa guardare e, se in futuro ne attivi uno, ti dico quando conviene.</p></div>${nav("go-subs","go-kind")}</div>`;
- return `<div class="screen"><div class="scroll"><h1 class="t">Quanto puoi risparmiare</h1><p class="cap">Se tieni attive solo alcune piattaforme alla volta e ruoti le altre.</p><div class="big"><div class="box"><div class="l">Oggi spendi</div><div class="v">${eur(c.tot)} <small style="font-size:13px;font-weight:500">al mese</small></div></div>${c.n>1?`<div class="kp"><span>Attive insieme: <b id="kk">${c.k}</b></span><input type="range" id="keep" min="1" max="${c.n}" value="${c.k}" aria-label="Piattaforme attive insieme"></div>`:""}<div class="box g"><div class="l">Ruotando spenderesti circa</div><div class="v"><span id="rv">${eur(c.rot)}</span> <small style="font-size:13px;font-weight:500">al mese</small></div><div class="l" id="sl" style="margin-top:8px">${c.save>0?`Risparmi circa <b style="color:#fff">${eur(c.save*12)}</b> all'anno`:"Con queste scelte non c'è margine di risparmio"}</div></div></div><p class="mini" style="margin-top:10px">È una stima: presume di guardare una o due piattaforme per volta e di riattivare le altre quando c'è un titolo che ti interessa. Più avanti ti dirò io quando conviene attivarne una, in base ai tuoi gusti.</p></div>${nav("go-subs","go-kind")}</div>`}
+ return `<div class="screen"><div class="scroll"><h1 class="t">Quanto puoi risparmiare</h1><p class="cap">Se tieni attive solo alcune piattaforme alla volta e ruoti le altre.</p><div class="big"><div class="box"><div class="l">Oggi spendi</div><div class="v">${eur(c.tot)} <small style="font-size:13px;font-weight:500">al mese</small></div></div>${c.nr>1?`<div class="kp"><span>Ruotano insieme: <b id="kk">${c.k}</b> su ${c.nr}</span><input type="range" id="keep" min="1" max="${c.nr}" value="${c.k}" aria-label="Piattaforme attive insieme"></div>`:""}<div class="box g"><div class="l">Ruotando spenderesti circa</div><div class="v"><span id="rv">${eur(c.rot)}</span> <small style="font-size:13px;font-weight:500">al mese</small></div><div class="l" id="sl" style="margin-top:8px">${c.save>0?`Risparmi circa <b style="color:#fff">${eur(c.save*12)}</b> all'anno`:"Con queste scelte non c'è margine di risparmio"}</div></div></div><p class="mini" style="margin-top:10px">${c.fixed?`Gli abbonamenti che tieni sempre (${c.fixed}) restano nel conto e non li ruoto. `:""}È una stima: presume di guardare una o due piattaforme per volta e di riattivare le altre quando c'è un titolo che ti interessa. Più avanti ti dirò io quando conviene attivarne una, in base ai tuoi gusti.</p></div>${nav("go-subs","go-kind")}</div>`}
 
 function render(){
  let h="";
@@ -330,7 +332,8 @@ app.addEventListener("click",e=>{
  else if(a==="restart")S.step="splash";
  else if(a==="go-subs")S.step="subs";
  else if(a==="go-savings"){S.step=Object.keys(S.subs).length?"savings":"kind"}
- else if(a==="sub"){if(S.subs[d.s]!==undefined)delete S.subs[d.s];else S.subs[d.s]=P.services.find(s=>s.id===d.s).plans[0].id}
+ else if(a==="sub"){if(S.subs[d.s]!==undefined){delete S.subs[d.s];delete S.fix[d.s]}else{const sv=P.services.find(s=>s.id===d.s);S.subs[d.s]=sv.plans[0].id;if(sv.bundle)S.fix[d.s]=true}}
+ else if(a==="fix"){S.fix[d.s]=!S.fix[d.s]}
  else if(a==="plan"){S.subs[d.s]=d.p}
  else if(a==="kind")S.kind=d.k;
  else if(a==="go-kind")S.step="kind";
