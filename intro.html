@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#071222">
 <title>MovieroboT · intro (prova)</title>
-<meta name="claude:search" content="Intro animata di un robottino rosso e bianco: parte con il conto alla rovescia di una vecchia pellicola (3, 2, 1), poi il robot si accende nel cielo stellato tenendo una grande pizza di pellicola, la srotola in una striscia di fotogrammi e scrive il titolo MovieroboT. Si tocca per saltare. Pagina di prova per l'app di film e serie MovieroboT, sfondo blu scuro, stile cartone animato tenero.">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Intro animata di un robottino rosso e bianco: conto alla rovescia di una vecchia pellicola, poi il robot si accende nel cielo stellato con una pizza di film tra le braccia e compare il titolo MovieroboT, di default su un ciak 3D che scatta con lampo, polvere di gesso e riflesso di luce. In alto si scelgono cinque stili di titolo. Pagina di prova per l'app di film e serie MovieroboT.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;400;500;600;700;800&family=Bebas+Neue&family=Permanent+Marker&family=Special+Elite&family=Limelight&family=Silkscreen:wght@400;700&family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg1:#202437;--bg2:#0F111D;--red:#FC2121;--label:#9B96AB;--gold:#ffd36b;--t0:2.4s;--tt:calc(var(--t0) + 2.4s);--paper:#e8e2cf}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -28,7 +28,7 @@ html,body{margin:0;height:100%;background:#05060c;color:#fff;font-family:Montser
 @keyframes tw{0%,100%{opacity:0;transform:scale(.3) rotate(0)}45%{opacity:.95;transform:scale(1) rotate(30deg)}}
 
 /* ---------- conto alla rovescia di pellicola ---------- */
-.leader{position:absolute;inset:0;z-index:5;background:#1a1d2a;display:grid;place-items:center;overflow:hidden;
+.leader{position:absolute;inset:0;z-index:10;background:#1a1d2a;display:grid;place-items:center;overflow:hidden;
   animation:iris .5s ease-in calc(var(--t0) - .2s) forwards}
 @keyframes iris{0%{opacity:1;transform:scale(1)}99%{opacity:0;transform:scale(1.14);visibility:visible}100%{opacity:0;transform:scale(1.14);visibility:hidden}}
 @keyframes flick{0%{opacity:0}100%{opacity:.05}}
@@ -181,6 +181,38 @@ html,body{margin:0;height:100%;background:#05060c;color:#fff;font-family:Montser
 .eye::after{content:"";position:absolute;left:5px;top:5px;width:7px;height:7px;border-radius:50%;background:#fff}
 @keyframes blink5{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}
 
+/* ---------- ciak 3D (proposta 2) ---------- */
+.intro[data-v="2"] .stage{width:226px;height:261px;margin-top:-8px}
+.intro[data-v="2"] .tslot{height:198px;margin-top:2px}
+.intro[data-v="2"] .say{margin-top:6px}
+.intro[data-v="2"] .halo{top:30%}
+.intro[data-v="2"] .burst{top:29%}
+.intro[data-v="2"] .say p:nth-child(1){animation-delay:6.6s}
+.intro[data-v="2"] .say p:nth-child(2){animation-delay:7.3s}
+.intro[data-v="2"] .say p:nth-child(3){animation-delay:8s}
+.intro[data-v="2"] .hint{animation-delay:8.7s}
+@media (max-height:700px){.intro[data-v="2"] .stage{width:190px;height:219px}.intro[data-v="2"] .tslot{height:172px}}
+.intro[data-v="2"] .say{position:relative;z-index:5}
+.intro[data-v="2"] .hint{z-index:5}
+.cine,.cine-gl,.cine-flare,.cine-grain,.cine-bar{position:absolute;pointer-events:none;display:block}
+.cine{inset:0;opacity:0}
+.cine-dim{z-index:3;background:radial-gradient(ellipse at 50% 55%,rgba(4,6,14,.45),rgba(2,3,8,.95) 78%)}
+.cine-beam{z-index:3;mix-blend-mode:screen;background:conic-gradient(from 188deg at 88% -6%,transparent 0deg,rgba(255,236,205,.0) 8deg,rgba(255,236,205,.17) 19deg,rgba(255,236,205,.05) 27deg,rgba(150,210,255,.11) 36deg,transparent 48deg)}
+.cine-gl{inset:0;width:100%;height:100%;z-index:4}
+.cine-flash{z-index:6;background:radial-gradient(circle at 50% 50%,#fff,rgba(255,244,225,.65) 30%,rgba(255,244,225,0) 75%);mix-blend-mode:screen}
+.cine-vig{z-index:6;opacity:1;background:radial-gradient(ellipse at 50% 48%,transparent 52%,rgba(0,0,0,.55) 115%)}
+.cine-grain{z-index:6;inset:-20px;opacity:0;mix-blend-mode:screen;animation:grain .5s steps(5) infinite;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.cine-bar{z-index:7;left:0;right:0;height:0;background:#000}
+.cine-bar.t{top:0}.cine-bar.b{bottom:0}
+/* riflesso anamorfico */
+.cine-flare{z-index:6;left:0;top:0;width:0;height:0;opacity:0;mix-blend-mode:screen}
+.cine-flare b{position:absolute;display:block;left:-320px;width:640px;border-radius:50%}
+.cine-flare b:nth-child(1){top:-1.5px;height:3px;background:linear-gradient(90deg,transparent,rgba(120,200,255,.85) 30%,#fff 50%,rgba(120,200,255,.85) 70%,transparent)}
+.cine-flare b:nth-child(2){top:-17px;height:34px;background:radial-gradient(ellipse at 50% 50%,rgba(90,170,255,.6),rgba(90,170,255,0) 68%)}
+.cine-flare b:nth-child(3){left:-55px;top:-55px;width:110px;height:110px;background:radial-gradient(circle,#fff 0,rgba(255,226,180,.55) 16%,rgba(255,180,90,0) 66%)}
+.cine-flare b:nth-child(4){left:96px;top:-13px;width:26px;height:26px;background:radial-gradient(circle,rgba(120,220,255,0) 40%,rgba(120,220,255,.35) 58%,rgba(120,220,255,0) 70%)}
+
 /* selettore (solo per la prova) */
 .sw{position:absolute;z-index:20;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;gap:4px;align-items:center;padding:4px 6px;border-radius:999px;background:rgba(5,6,12,.7);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px)}
 .sw span{font:600 10px Montserrat,system-ui;color:#9B96AB;padding:0 6px 0 4px}
@@ -303,9 +335,12 @@ html,body{margin:0;height:100%;background:#05060c;color:#fff;font-family:Montser
   </div>
  </div>
 </template>
+<script src="ciak.js"></script>
 <script>
 (function(){
-  var cur=1;
+  var cur=2;
+  /* la libreria 3D si scarica mentre scorre il conto alla rovescia */
+  var lib=document.createElement("script");lib.src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js";lib.async=true;document.head.appendChild(lib);
   function L(txt,bold){var h="";for(var i=0;i<txt.length;i++){h+='<span class="ch'+(bold&&i>=7&&i<=8?" b":"")+'" style="--i:'+i+'">'+txt[i]+'</span>'}return h}
   var V={
    1:function(){return '<div class="s1"><i class="frames"></i><i class="leak"></i><div class="t">'+L("MovieroboT",1)+'</div><i class="sheen"></i></div>'},
@@ -319,7 +354,19 @@ html,body{margin:0;height:100%;background:#05060c;color:#fff;font-family:Montser
     var host=document.getElementById("host");
     host.innerHTML=document.getElementById("tpl").innerHTML;
     var intro=host.querySelector(".intro");intro.setAttribute("data-v",n);
-    intro.querySelector("#tslot").innerHTML=V[n]();
+    var slot=intro.querySelector("#tslot");
+    if(window.Ciak)window.Ciak.unmount();
+    if(n===2){
+      slot.setAttribute("aria-label","MovieroboT");
+      var t0=performance.now(),stage=intro.querySelector(".stage");
+      var wait=function(){
+        if(!intro.isConnected)return;
+        if(window.THREE&&window.Ciak){if(!window.Ciak.mount({intro:intro,slot:slot,stage:stage,start:t0}))slot.innerHTML=V[2]();return}
+        if(performance.now()-t0>3800){slot.innerHTML=V[2]();return}
+        setTimeout(wait,60);
+      };
+      setTimeout(wait,0);
+    }else slot.innerHTML=V[n]();
     var P=[[8,10,9],[22,24,6],[78,8,8],[90,20,6],[14,46,7],[88,44,9],[6,70,6],[94,66,7],[30,86,6],[70,90,8],[50,6,6],[40,30,5],[62,26,5],[18,94,5]],s="";
     P.forEach(function(p,i){s+='<i class="star" style="--x:'+p[0]+'%;--y:'+p[1]+'%;--s:'+p[2]+'px;--d:'+(2.4+i*0.23).toFixed(2)+'s"></i>'});
     intro.querySelector("#stars").innerHTML=s;
@@ -333,7 +380,7 @@ html,body{margin:0;height:100%;background:#05060c;color:#fff;font-family:Montser
   window.MR_INTRO_DONE=window.MR_INTRO_DONE||function(){var h=document.querySelector(".hint");if(h)h.textContent="→ qui parte l'onboarding"};
   document.getElementById("sw").addEventListener("click",function(e){var v=e.target.getAttribute&&e.target.getAttribute("data-v");if(!v)return;mount(v==="r"?cur:+v)});
   var m=(location.hash||"").match(/^#v([1-5])$/);
-  mount(m?+m[1]:1);
+  mount(m?+m[1]:2);
 })();
 </script>
 </body>
